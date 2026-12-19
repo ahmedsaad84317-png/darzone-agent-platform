@@ -1,0 +1,29 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "darzone-preview",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8080", "-d", "C:/Users/AHMED/.cloude/darzone"],
+      "port": 8080
+    },
+    {
+      "name": "enterprise-portal",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8082", "-d", "C:/Users/AHMED/.cloude/enterprise-portal"],
+      "port": 8082
+    },
+    {
+      "name": "short-video",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8083", "-d", "C:/Users/AHMED/.cloude/short-video"],
+      "port": 8083
+    },
+    {
+      "name": "professional-website",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8084", "-d", "C:/Users/AHMED/.cloude/professional-website"],
+      "port": 8084
+    }
+  ]
+}

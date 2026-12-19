@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم الإدارية | Darzone Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #d4af37;
+            --primary-dark: #aa8c2c;
+            --bg-dark: #0b0f19;
+            --bg-card: #131b2e;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #2a364f;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+
+        [data-theme="light"] {
+            --primary: #b8860b;
+            --primary-dark: #996515;
+            --bg-dark: #f1f5f9;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #cbd5e1;
+            --success: #059669;
+            --danger: #dc2626;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+        }
+
+        /* Login Screen */
+        #login-screen {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--bg-dark), var(--bg-card));
+        }
+
+        .login-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 3rem;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+
+        .login-box h2 {
+            margin-bottom: 2rem;
+            color: var(--primary);
+            font-size: 2rem;
+        }
+
+        /* Dashboard Main Layout */
+        #dashboard-screen {
+            display: none;
+            padding: 3rem 5%;
+        }
+
+        .dash-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1.5rem;
+        }
+
+        .dash-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .stat-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .stat-card h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card p {
+            color: var(--text-muted);
+        }
+
+        .dash-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 2.5rem;
+            border-radius: 16px;
+            margin-bottom: 3rem;
+        }
+
+        .dash-section h3 {
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-size: 1rem;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Table */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: right;
+            border-bottom: 1px solid var(--border);
+        }
+
+        [dir="ltr"] th, [dir="ltr"] td {
+            text-align: left;
+        }
+
+        th {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .actions-cell {
+            display: flex;
+            gap: 0.5rem;
+        }
+    </style>
+</head>
+<body data-theme="dark">
+
+    <!-- Login Screen -->
+    <div id="login-screen">
+        <div class="login-box">
+            <h2><i class="fa-solid fa-shield-halved"></i> لوحة تحكم دارزون</h2>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group" style="text-align: right;">
+                    <label>اسم المستخدم</label>
+                    <input type="text" id="loginUser" required placeholder="أدخل اسم المستخدم">
+                </div>
+                <div class="form-group" style="text-align: right; margin-bottom: 2rem;">
+                    <label>كلمة المرور</label>
+                    <input type="password" id="loginPass" required placeholder="أدخل كلمة المرور">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">دخول لوحة التحكم</button>
+            </form>
+            <div style="margin-top: 1.5rem;">
+                <a href="index.html" class="btn btn-outline" style="width: 100%; justify-content: center;"><i class="fa-solid fa-arrow-right"></i> العودة للموقع الرئيسي</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Screen -->
+    <div id="dashboard-screen">
+        <div class="dash-header">
+            <div>
+                <h2><i class="fa-solid fa-gauge" style="color: var(--primary);"></i> لوحة التحكم الإدارية الشاملة</h2>
+                <p style="color: var(--text-muted);">إدارة كاملة لعقارات الإمارات، المستخدمين، وإعدادات الأمان</p>
+            </div>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                <a href="index.html" target="_blank" class="btn btn-outline"><i class="fa-solid fa-globe"></i> استعراض الموقع</a>
+                <button class="btn btn-danger" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> خروج</button>
+            </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="dash-grid">
+            <div class="stat-card">
+                <i class="fa-solid fa-city"></i>
+                <h3 id="dashPropCount">0</h3>
+                <p>إجمالي العقارات</p>
+            </div>
+            <div class="stat-card">
+                <i class="fa-solid fa-users"></i>
+                <h3 id="dashUserCount">0</h3>
+                <p>المستخدمين المسجلين</p>
+            </div>
+            <div class="stat-card">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <h3 id="dashSearchCount">0</h3>
+                <p>عمليات البحث</p>
+            </div>
+            <div class="stat-card">
+                <i class="fa-solid fa-eye"></i>
+                <h3 id="dashVisitCount">0</h3>
+                <p>زيارات الموقع</p>
+            </div>
+        </div>
+
+        <!-- Add / Edit Property Section -->
+        <div class="dash-section">
+            <h3><i class="fa-solid fa-circle-plus"></i> إضافة عقار جديد للموقع</h3>
+            <form id="propertyForm" onsubmit="saveProperty(event)">
+                <input type="hidden" id="propId">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>عنوان العقار</label>
+                        <input type="text" id="propTitle" required placeholder="مثال: شقة فاخرة بإطلالة البرج">
+                    </div>
+                    <div class="form-group">
+                        <label>الإمارة</label>
+                        <select id="propEmirate" onchange="updateAdminLocations(this.value)">
+                            <option value="dubai">دبي (Dubai)</option>
+                            <option value="abudhabi">أبوظبي (Abu Dhabi)</option>
+                            <option value="sharjah">الشارقة (Sharjah)</option>
+                            <option value="ajman">عجمان (Ajman)</option>
+                            <option value="rak">رأس الخيمة (Ras Al Khaimah)</option>
+                            <option value="fujairah">الفجيرة (Fujairah)</option>
+                            <option value="uaq">أم القيوين (Umm Al Quwain)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>المنطقة</label>
+                        <select id="propLocation">
+                            <option value="downtown">وسط مدينة دبي (Downtown)</option>
+                            <option value="marina">دبي مارينا (Dubai Marina)</option>
+                            <option value="palm">نخلة جميرا (Palm Jumeirah)</option>
+                            <option value="business-bay">الخليج التجاري (Business Bay)</option>
+                            <option value="dubai-hills">دبي هيلز استيت (Dubai Hills)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>نوع العملية</label>
+                        <select id="propType">
+                            <option value="sale">للبيع (Sale)</option>
+                            <option value="rent">للإيجار (Rent)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>نوع العقار</label>
+                        <select id="propCategory">
+                            <option value="apartment">شقة فاخرة (Apartment)</option>
+                            <option value="villa">فيلا مستقلة (Villa)</option>
+                            <option value="penthouse">بنتاغوس (Penthouse)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>السعر (درهم إماراتي)</label>
+                        <input type="text" id="propPrice" required placeholder="مثال: 4,500,000 د.إ">
+                    </div>
+                    <div class="form-group">
+                        <label>عدد الغرف</label>
+                        <input type="text" id="propBeds" required placeholder="مثال: 3 غرف">
+                    </div>
+                    <div class="form-group">
+                        <label>عدد الحمامات</label>
+                        <input type="text" id="propBaths" required placeholder="مثال: 4 حمامات">
+                    </div>
+                    <div class="form-group">
+                        <label>المساحة (قدم²)</label>
+                        <input type="text" id="propArea" required placeholder="مثال: 2,200 قدم²">
+                    </div>
+                    <div class="form-group" style="grid-column: span 2;">
+                        <label>صورة العقار (رفع ملف بأي صيغة JPG, PNG, WebP... بشرط جودة عالية ودقة واضحة)</label>
+                        <input type="file" id="propImageFile" accept="image/*" onchange="handleImageUpload(event)" style="margin-bottom: 0.5rem;">
+                        <input type="url" id="propImage" required placeholder="أو أدخل رابط الصورة (URL) المباشر هنا">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-save"></i> حفظ ونشر العقار</button>
+                <button type="button" class="btn btn-outline" onclick="resetForm()" style="margin-right: 10px;">إلغاء</button>
+            </form>
+        </div>
+
+        <!-- Properties List Table -->
+        <div class="dash-section">
+            <h3><i class="fa-solid fa-list"></i> إدارة العقارات الحالية</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الصورة</th>
+                            <th>العنوان</th>
+                            <th>الإمارة والمنطقة</th>
+                            <th>النوع</th>
+                            <th>السعر</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminPropertiesTable">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Registered Users Table -->
+        <div class="dash-section">
+            <h3><i class="fa-solid fa-users-gear"></i> العملاء المسجلون في المنصة</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الاسم الأول</th>
+                            <th>الاسم الأخير</th>
+                            <th>البريد الإلكتروني</th>
+                            <th>رقم الهاتف</th>
+                            <th>تاريخ التسجيل</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminUsersTable">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Security & Admin Settings -->
+        <div class="dash-section">
+            <h3><i class="fa-solid fa-user-shield"></i> إعدادات الأمان وبيانات الدخول</h3>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>اسم المستخدم الجديد</label>
+                    <input type="text" id="setAdminUser">
+                </div>
+                <div class="form-group">
+                    <label>كلمة المرور الجديدة</label>
+                    <input type="password" id="setAdminPass" placeholder="أدخل كلمة مرور قوية جديدة">
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="updateSecuritySettings()"><i class="fa-solid fa-shield-cat"></i> تحديث بيانات الدخول الآمنة</button>
+        </div>
+    </div>
+
+    <script>
+        // Default Admin Credentials
+        if (!localStorage.getItem('adminUser')) {
+            localStorage.setItem('adminUser', 'admin');
+            localStorage.setItem('adminPass', 'darzone2026');
+        }
+
+        // Default Properties if empty
+        if (!localStorage.getItem('darzoneProperties')) {
+            const defaultProps = [
+                {
+                    id: 1,
+                    title: "شقة راقية بإطلالة مباشرة على البرج",
+                    emirate: "dubai",
+                    location: "downtown",
+                    type: "sale",
+                    category: "apartment",
+                    price: "4,500,000 د.إ",
+                    beds: "3 غرف",
+                    baths: "4 حمامات",
+                    area: "2,200 قدم²",
+                    image: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                    id: 2,
+                    title: "فيلا شاطئية مع شاطئ خاص ومسبح",
+                    emirate: "dubai",
+                    location: "palm",
+                    type: "rent",
+                    category: "villa",
+                    price: "350,000 د.إ / سنوياً",
+                    beds: "5 غرف",
+                    baths: "6 حمامات",
+                    area: "6,500 قدم²",
+                    image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                    id: 3,
+                    title: "بنتاغوس فاخر مع إطلالة بانورامية على المارينا",
+                    emirate: "dubai",
+                    location: "marina",
+                    type: "sale",
+                    category: "penthouse",
+                    price: "8,900,000 د.إ",
+                    beds: "4 غرف",
+                    baths: "5 حمامات",
+                    area: "4,100 قدم²",
+                    image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80"
+                }
+            ];
+            localStorage.setItem('darzoneProperties', JSON.stringify(defaultProps));
+        }
+
+        const emirateLocations = {
+            dubai: [
+                {value: 'downtown', label: 'وسط مدينة دبي (Downtown)'},
+                {value: 'marina', label: 'دبي مارينا (Dubai Marina)'},
+                {value: 'palm', label: 'نخلة جميرا (Palm Jumeirah)'},
+                {value: 'business-bay', label: 'الخليج التجاري (Business Bay)'},
+                {value: 'dubai-hills', label: 'دبي هيلز استيت (Dubai Hills)'}
+            ],
+            abudhabi: [
+                {value: 'yas-island', label: 'جزيرة ياس (Yas Island)'},
+                {value: 'saadiyat', label: 'جزيرة السعديات (Saadiyat Island)'},
+                {value: 'reem-island', label: 'جزيرة الريم (Al Reem Island)'},
+                {value: 'corniche', label: 'كورنيش أبوظبي (Corniche)'},
+                {value: 'khalifa-city', label: 'مدينة خليفة (Khalifa City)'}
+            ],
+            sharjah: [
+                {value: 'majaz', label: 'المجاز (Al Majaz)'},
+                {value: 'qasba', label: 'القصباء (Al Qasba)'},
+                {value: 'taawun', label: 'التعاون (Al Taawun)'},
+                {value: 'muweilah', label: 'مويلح (Muweilah)'}
+            ],
+            ajman: [
+                {value: 'nakheel', label: 'النخيل (Al Nakheel)'},
+                {value: 'rashidiya', label: 'الراشدية (Al Rashidiya)'},
+                {value: 'helio', label: 'الحليو (Al Helio)'}
+            ],
+            rak: [
+                {value: 'al-hamra', label: 'الجزيرة الحمراء (Al Hamra)'},
+                {value: 'mina-arab', label: 'ميناء العرب (Mina Al Arab)'},
+                {value: 'dhait', label: 'الظيت (Al Dhait)'}
+            ],
+            fujairah: [
+                {value: 'fuj-city', label: 'مركز مدينة الفجيرة (City Center)'},
+                {value: 'dibba', label: 'دبا الفجيرة (Dibba)'}
+            ],
+            uaq: [
+                {value: 'salamah', label: 'السلمة (Al Salamah)'},
+                {value: 'ramla', label: 'الرملة (Al Ramla)'}
+            ]
+        };
+
+        function updateAdminLocations(emirateVal, selectedLoc = '') {
+            const locSelect = document.getElementById('propLocation');
+            locSelect.innerHTML = '';
+            const list = emirateLocations[emirateVal] || emirateLocations['dubai'];
+            list.forEach(item => {
+                const opt = document.createElement('option');
+                opt.value = item.value;
+                opt.textContent = item.label;
+                if(item.value === selectedLoc) opt.selected = true;
+                locSelect.appendChild(opt);
+            });
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('loginUser').value;
+            const p = document.getElementById('loginPass').value;
+
+            if (u === localStorage.getItem('adminUser') && p === localStorage.getItem('adminPass')) {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('dashboard-screen').style.display = 'block';
+                loadDashboardData();
+            } else {
+                alert('خطأ في اسم المستخدم أو كلمة المرور!');
+            }
+        }
+
+        function logout() {
+            document.getElementById('dashboard-screen').style.display = 'none';
+            document.getElementById('login-screen').style.display = 'flex';
+        }
+
+        function loadDashboardData() {
+            let props = JSON.parse(localStorage.getItem('darzoneProperties') || '[]');
+            let users = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+            let searches = localStorage.getItem('searchCount') || '0';
+            let visits = localStorage.getItem('siteVisits') || '1';
+
+            document.getElementById('dashPropCount').innerText = props.length;
+            document.getElementById('dashUserCount').innerText = users.length;
+            document.getElementById('dashSearchCount').innerText = searches;
+            document.getElementById('dashVisitCount').innerText = visits;
+
+            document.getElementById('setAdminUser').value = localStorage.getItem('adminUser');
+
+            // Render Properties Table
+            const propTable = document.getElementById('adminPropertiesTable');
+            propTable.innerHTML = '';
+            props.forEach(p => {
+                propTable.innerHTML += `
+                    <tr>
+                        <td><img src="${p.image}" width="50" height="40" style="object-fit:cover; border-radius:4px;"></td>
+                        <td><b>${p.title}</b></td>
+                        <td>${p.emirate || 'dubai'} / ${p.location}</td>
+                        <td>${p.type === 'sale' ? 'للبيع' : 'للإيجار'}</td>
+                        <td style="color:var(--primary); font-weight:bold;">${p.price}</td>
+                        <td class="actions-cell">
+                            <button class="btn btn-outline" style="padding:0.3rem 0.6rem; font-size:0.8rem;" onclick="editProperty(${p.id})"><i class="fa-solid fa-pen"></i></button>
+                            <button class="btn btn-danger" style="padding:0.3rem 0.6rem; font-size:0.8rem;" onclick="deleteProperty(${p.id})"><i class="fa-solid fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            // Render Users Table
+            const userTable = document.getElementById('adminUsersTable');
+            userTable.innerHTML = '';
+            if(users.length === 0) {
+                userTable.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">لا يوجد عملاء مسجلين حتى الآن</td></tr>`;
+            } else {
+                users.forEach(u => {
+                    userTable.innerHTML += `
+                        <tr>
+                            <td>${u.firstName}</td>
+                            <td>${u.lastName}</td>
+                            <td>${u.email}</td>
+                            <td>${u.phone}</td>
+                            <td>${u.date}</td>
+                        </tr>
+                    `;
+                });
+            }
+        }
+
+        function saveProperty(e) {
+            e.preventDefault();
+            let props = JSON.parse(localStorage.getItem('darzoneProperties') || '[]');
+            const id = document.getElementById('propId').value;
+
+            const newProp = {
+                id: id ? parseInt(id) : Date.now(),
+                title: document.getElementById('propTitle').value,
+                emirate: document.getElementById('propEmirate').value,
+                location: document.getElementById('propLocation').value,
+                type: document.getElementById('propType').value,
+                category: document.getElementById('propCategory').value,
+                price: document.getElementById('propPrice').value,
+                beds: document.getElementById('propBeds').value,
+                baths: document.getElementById('propBaths').value,
+                area: document.getElementById('propArea').value,
+                image: document.getElementById('propImage').value
+            };
+
+            if (id) {
+                const index = props.findIndex(p => p.id === parseInt(id));
+                if (index !== -1) props[index] = newProp;
+            } else {
+                props.push(newProp);
+            }
+
+            localStorage.setItem('darzoneProperties', JSON.stringify(props));
+            resetForm();
+            loadDashboardData();
+            alert('تم حفظ العقار بنجاح وتحديثه في الموقع الرئيسي!');
+        }
+
+        function editProperty(id) {
+            let props = JSON.parse(localStorage.getItem('darzoneProperties') || '[]');
+            const p = props.find(item => item.id === id);
+            if (!p) return;
+
+            document.getElementById('propId').value = p.id;
+            document.getElementById('propTitle').value = p.title;
+            const em = p.emirate || 'dubai';
+            document.getElementById('propEmirate').value = em;
+            updateAdminLocations(em, p.location);
+            document.getElementById('propType').value = p.type;
+            document.getElementById('propCategory').value = p.category;
+            document.getElementById('propPrice').value = p.price;
+            document.getElementById('propBeds').value = p.beds;
+            document.getElementById('propBaths').value = p.baths;
+            document.getElementById('propArea').value = p.area;
+            document.getElementById('propImage').value = p.image;
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function deleteProperty(id) {
+            if (!confirm('هل أنت متأكد من حذف هذا العقار؟')) return;
+            let props = JSON.parse(localStorage.getItem('darzoneProperties') || '[]');
+            props = props.filter(p => p.id !== id);
+            localStorage.setItem('darzoneProperties', JSON.stringify(props));
+            loadDashboardData();
+        }
+
+        function handleImageUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith('image/')) {
+                alert('يرجى اختيار ملف صورة صالح (JPG, PNG, WebP, إلخ).');
+                e.target.value = '';
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const img = new Image();
+                img.onload = function() {
+                    // Check quality & resolution (reject low quality / blurry / tiny images)
+                    if (img.width < 500 || img.height < 350) {
+                        alert('❌ مرفوضة: جودة الصورة منخفضة جداً أو غير واضحة (الأبعاد صغيرة). يرجى رفع صورة عالية الدقة والجودة.');
+                        document.getElementById('propImageFile').value = '';
+                        document.getElementById('propImage').value = '';
+                        return;
+                    }
+                    document.getElementById('propImage').value = event.target.result;
+                    alert('✅ تم التحقق من جودة الصورة بنجاح (صورة عالية الجودة والدقة).');
+                };
+                img.onerror = function() {
+                    alert('❌ تعذر قراءة ملف الصورة. يرجى محاولة اختيار صورة أخرى.');
+                    document.getElementById('propImageFile').value = '';
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetForm() {
+            document.getElementById('propertyForm').reset();
+            document.getElementById('propId').value = '';
+            const fileInput = document.getElementById('propImageFile');
+            if(fileInput) fileInput.value = '';
+            updateAdminLocations('dubai');
+        }
+
+        function updateSecuritySettings() {
+            const u = document.getElementById('setAdminUser').value;
+            const p = document.getElementById('setAdminPass').value;
+
+            if (!u || !p) {
+                alert('الرجاء إدخال اسم المستخدم وكلمة المرور الجديدة.');
+                return;
+            }
+
+            localStorage.setItem('adminUser', u);
+            localStorage.setItem('adminPass', p);
+            alert('تم تحديث بيانات الدخول الآمنة للوحة التحكم بنجاح!');
+            document.getElementById('setAdminPass').value = '';
+        }
+
+        // Initialize admin locations dropdown on load
+        updateAdminLocations('dubai');
+    </script>
+</body>
+</html>

@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دارزون العقارية | Darzone Real Estate - الإمارات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #d4af37;
+            --primary-dark: #aa8c2c;
+            --bg-dark: #070913;
+            --bg-card: #0f172a;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #1e293b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --hero-overlay: linear-gradient(135deg, rgba(7, 9, 19, 0.92), rgba(15, 23, 42, 0.85));
+            --card-glow: 0 10px 30px -10px rgba(212, 175, 55, 0.15);
+        }
+
+        [data-theme="light"] {
+            --primary: #b8860b;
+            --primary-dark: #996515;
+            --bg-dark: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --success: #059669;
+            --danger: #dc2626;
+            --hero-overlay: linear-gradient(135deg, rgba(248, 250, 252, 0.92), rgba(255, 255, 255, 0.85));
+            --card-glow: 0 10px 30px -10px rgba(184, 134, 11, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+            letter-spacing: 0;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.7;
+            direction: rtl;
+            text-align: right;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--text-main);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--primary);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.5rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .controls-bar {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .control-select, .control-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .control-btn:hover {
+            border-color: var(--primary);
+        }
+
+        /* Hero Section - Unsloped Architectural Scene */
+        .hero {
+            position: relative;
+            padding: 12rem 5% 4rem;
+            min-height: 75vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(180deg, rgba(11, 15, 25, 0.75) 0%, rgba(11, 15, 25, 0.92) 100%),
+                        url('https://images.unsplash.com/photo-1580674684081-7617fbf3d745?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-content {
+            max-width: 720px;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--primary);
+            padding: 0.35rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 1.25rem;
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            letter-spacing: 0;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 900;
+            margin-bottom: 1.2rem;
+            line-height: 1.25;
+            letter-spacing: 0;
+            color: var(--text-main);
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+            letter-spacing: 0;
+        }
+
+        /* Compact & Stylish Stats Bar */
+        .stats-bar-section {
+            padding: 1.5rem 5%;
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.25rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            padding: 1rem 1.25rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .stat-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .stat-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-number {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.2;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Comprehensive Search Box */
+        .search-box {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)) auto;
+            gap: 1.25rem;
+            align-items: center;
+            box-shadow: 0 16px 32px rgba(0,0,0,0.2);
+            margin-top: 2rem;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .search-field label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            letter-spacing: 0;
+        }
+
+        .search-field select, .search-field input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-size: 0.9rem;
+            transition: border-color 0.2s ease;
+        }
+
+        .search-field select:focus, .search-field input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        /* Properties Section */
+        .section {
+            padding: 5rem 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.3rem;
+            font-weight: 900;
+            margin-bottom: 0.8rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .property-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .property-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            border-color: var(--primary);
+        }
+
+        .property-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary);
+            color: #0b0f19;
+            padding: 0.3rem 0.9rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            z-index: 2;
+        }
+
+        [dir="ltr"] .property-tag {
+            right: auto;
+            left: 15px;
+        }
+
+        .property-img {
+            height: 230px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .property-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .property-card:hover .property-img img {
+            transform: scale(1.08);
+        }
+
+        .property-content {
+            padding: 1.5rem;
+        }
+
+        .property-location {
+            font-size: 0.85rem;
+            color: var(--primary);
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .property-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+        }
+
+        .property-features {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            padding: 0.8rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 1rem;
+        }
+
+        .property-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .property-price {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.75);
+            backdrop-filter: blur(6px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 2.2rem;
+            border-radius: 18px;
+            width: 100%;
+            max-width: 420px;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 18px;
+            left: 18px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+
+        [dir="ltr"] .close-modal {
+            left: auto;
+            right: 18px;
+        }
+
+        .close-modal:hover {
+            color: var(--danger);
+        }
+
+        .form-group {
+            margin-bottom: 1.1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            padding: 3.5rem 5% 1.8rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 2.5rem;
+            max-width: 1300px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer-col h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1.2rem;
+            color: var(--primary);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.7rem;
+        }
+
+        .footer-col ul a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .footer-col ul a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.1rem; }
+            .search-box { grid-template-columns: 1fr; }
+            nav ul { display: none; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body data-theme="dark">
+
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo"><i class="fa-solid fa-building-shield"></i> <span id="t-brand">دارزون</span> <span style="font-size: 1rem; color: var(--text-muted);" id="t-brand-sub">العقارية</span></a>
+        <nav>
+            <ul>
+                <li><a href="#" class="active" onclick="showSection('main-site')" data-i18n="nav-home">الرئيسية</a></li>
+                <li><a href="#properties" onclick="showSection('main-site')" data-i18n="nav-properties">العقارات</a></li>
+                <li><a href="#about-section" onclick="showSection('main-site')" data-i18n="nav-about">نبذة عنا</a></li>
+                <li><a href="#" onclick="openModal('registerModal')" data-i18n="nav-register">التسجيل</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions" id="headerActions">
+            <div class="controls-bar">
+                <button class="control-btn" onclick="toggleTheme()" id="themeBtn" title="تغيير الوضع"><i class="fa-solid fa-sun"></i></button>
+                <select class="control-select" id="langSelect" onchange="changeLanguage(this.value)">
+                    <option value="ar">العربية</option>
+                    <option value="en">English</option>
+                    <option value="ur">اردو</option>
+                </select>
+            </div>
+            <button class="btn btn-outline" onclick="openModal('loginModal')" data-i18n="btn-login"><i class="fa-solid fa-right-to-bracket"></i> تسجيل دخول</button>
+            <button class="btn btn-primary" onclick="openModal('registerModal')" data-i18n="btn-register"><i class="fa-solid fa-user-plus"></i> تسجيل حساب</button>
+        </div>
+    </header>
+
+    <!-- Main Site View -->
+    <div id="main-site">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fa-solid fa-city"></i> <span data-i18n="hero-badge">عقارات فاخرة في دولة الإمارات</span>
+                </div>
+                <h1 data-i18n-html="hero-title">محرك البحث العقاري <span>الشامل في الإمارات</span></h1>
+                <p data-i18n="hero-desc">ابحث في جميع إمارات الدولة (أبوظبي، دبي، الشارقة، عجمان، أم القيوين، رأس الخيمة، الفجيرة) وبكافة المناطق.</p>
+            </div>
+        </section>
+
+        <!-- Compact & Stylish Stats Bar & Comprehensive Search -->
+        <section class="stats-bar-section">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-city"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="statProperties">3</div>
+                        <div class="stat-label" data-i18n="stat-prop">العقارات المتاحة</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="statUsers">0</div>
+                        <div class="stat-label" data-i18n="stat-users">المستخدمين المسجلين</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-magnifying-glass-location"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="statSearches">0</div>
+                        <div class="stat-label" data-i18n="stat-searches">عمليات البحث</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="statVisits">1</div>
+                        <div class="stat-label" data-i18n="stat-visits">مرات استخدام الموقع</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comprehensive Search Box -->
+            <div class="search-box">
+                <div class="search-field">
+                    <label data-i18n="search-type">نوع العملية</label>
+                    <select id="searchType">
+                        <option value="all" data-i18n="opt-all">الكل</option>
+                        <option value="sale" data-i18n="opt-sale">شراء</option>
+                        <option value="rent" data-i18n="opt-rent">تأجير</option>
+                    </select>
+                </div>
+                <div class="search-field">
+                    <label data-i18n="search-emirate">الإمارة</label>
+                    <select id="searchEmirate" onchange="onEmirateChange()">
+                        <option value="all" data-i18n="emirate-all">كل الإمارات</option>
+                        <option value="dubai">دبي (Dubai)</option>
+                        <option value="abudhabi">أبوظبي (Abu Dhabi)</option>
+                        <option value="sharjah">الشارقة (Sharjah)</option>
+                        <option value="ajman">عجمان (Ajman)</option>
+                        <option value="rak">رأس الخيمة (Ras Al Khaimah)</option>
+                        <option value="fujairah">الفجيرة (Fujairah)</option>
+                        <option value="uaq">أم القيوين (Umm Al Quwain)</option>
+                    </select>
+                </div>
+                <div class="search-field">
+                    <label data-i18n="search-loc">المنطقة</label>
+                    <select id="searchLocation" onchange="onRegionChange()">
+                        <option value="all" data-i18n="loc-all">كل المناطق</option>
+                    </select>
+                </div>
+                <div class="search-field">
+                    <label data-i18n="search-street">الشارع</label>
+                    <select id="searchStreet">
+                        <option value="all" data-i18n="street-all">كل الشوارع</option>
+                    </select>
+                </div>
+                <div class="search-field">
+                    <label data-i18n="search-cat">نوع العقار</label>
+                    <select id="searchCategory">
+                        <option value="all" data-i18n="cat-all">كل العقارات</option>
+                        <option value="apartment" data-i18n="cat-apt">شقة فاخرة</option>
+                        <option value="villa" data-i18n="cat-villa">فيلا مستقلة</option>
+                        <option value="penthouse" data-i18n="cat-pent">بنتاغوس</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" style="height: 44px; margin-top: auto;" onclick="filterProperties()"><i class="fa-solid fa-search"></i> <span data-i18n="btn-search">بحث</span></button>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section class="section" id="about-section" style="background: var(--bg-card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+            <div class="section-header">
+                <h2 data-i18n="about-header">نبذة عن دارزون العقارية</h2>
+                <p data-i18n="about-subtitle">الريادة، الثقة، والتميز في سوق العقارات الفاخرة بدولة الإمارات العربية المتحدة</p>
+            </div>
+            <div style="max-width: 1000px; margin: 0 auto; color: var(--text-muted); font-size: 1.05rem; line-height: 1.8; text-align: justify; background: var(--bg-dark); padding: 2.5rem; border-radius: 16px; border: 1px solid var(--border);">
+                <p data-i18n="about-text-1" style="margin-bottom: 1.5rem;">تأسست منصة دارزون (Darzone) لتكون وجهتك الأولى والأكثر موثوقية للاستثمار العقاري والتسويق الفاخر في جميع إمارات الدولة السبع (دبي، أبوظبي، الشارقة، عجمان، أم القيوين، رأس الخيمة، والفجيرة). نلتزم بتقديم أعلى معايير الشفافية، الاحترافية، والنزاهة لضمان تجربة استثمارية استثنائية تلبي تطلعات عملائنا المحليين والدوليين.</p>
+                <p data-i18n="about-text-2">نحن نؤمن بأن العقار ليس مجرد استثمار مالي، بل هو أساس لبناء المستقبل واستقرار العائلات. ومن خلال فريقنا المختص وشبكتنا الواسعة من الخبراء، نعمل جاهدين على توفير أحدث العقارات الفاخرة والفرص الاستثمارية الواعدة بكل أمان وسهولة.</p>
+            </div>
+        </section>
+
+        <!-- Properties Section -->
+        <section class="section" id="properties">
+            <div class="section-header">
+                <h2 data-i18n="prop-header">أحدث العقارات المميزة في الإمارات</h2>
+                <p data-i18n="prop-desc">استعرض تشكيلة حصرية من الفلل الفاخرة والشقق في كافة إمارات الدولة</p>
+            </div>
+            <div class="properties-grid" id="propertiesGrid">
+                <!-- Dynamically loaded from LocalStorage -->
+            </div>
+            <div id="paginationContainer" style="display: flex; justify-content: center; gap: 0.5rem; margin-top: 3rem; flex-wrap: wrap;"></div>
+        </section>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('registerModal')">&times;</button>
+            <h2 style="margin-bottom: 1.2rem; color: var(--primary); font-size: 1.4rem;" data-i18n="modal-reg-title">تسجيل حساب جديد</h2>
+            <form id="registerForm" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label data-i18n="modal-fname">الاسم الأول</label>
+                    <input type="text" id="firstName" required placeholder="مثال: أحمد">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="modal-lname">الاسم الأخير</label>
+                    <input type="text" id="lastName" required placeholder="مثال: العلي">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="modal-email">البريد الإلكتروني</label>
+                    <input type="email" id="regEmail" required placeholder="name@example.com">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="modal-phone">رقم الهاتف</label>
+                    <input type="tel" id="regPhone" required placeholder="+971 50 123 4567">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 0.8rem;" data-i18n="modal-btn-submit">تسجيل الحساب</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('loginModal')">&times;</button>
+            <h2 style="margin-bottom: 1.2rem; color: var(--primary); font-size: 1.4rem;" data-i18n="modal-login-title">تسجيل الدخول</h2>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label data-i18n="modal-login-id">البريد الإلكتروني أو الهاتف أو الاسم</label>
+                    <input type="text" id="loginIdentifier" required placeholder="name@example.com أو الاسم">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 0.8rem;" data-i18n="modal-btn-login">تسجيل الدخول</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4 style="color: var(--text-main);"><i class="fa-solid fa-building-shield" style="color: var(--primary);"></i> دار<span>زون</span></h4>
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem;" data-i18n="footer-desc">منصتك العقارية الموثوقة للاستثمار في عقارات الإمارات الفاخرة.</p>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer-links">روابط سريعة</h4>
+                <ul>
+                    <li><a href="#" onclick="showSection('main-site')" data-i18n="nav-home">الرئيسية</a></li>
+                    <li><a href="#properties" onclick="showSection('main-site')" data-i18n="nav-properties">عقارات الإمارات</a></li>
+                    <li><a href="#about-section" onclick="showSection('main-site')" data-i18n="footer-about">نبذة عنا</a></li>
+                    <li><a href="#" onclick="openModal('registerModal')" data-i18n="footer-register">تسجيل مستخدم</a></li>
+                    <li><a href="#" onclick="openModal('loginModal')" data-i18n="footer-login">تسجيل الدخول</a></li>
+                    <li><a href="admin.html" target="_blank" data-i18n="footer-admin-btn">لوحة التحكم الإدارية</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer-contact">تواصل معنا</h4>
+                <p style="color: var(--text-muted); font-size: 0.85rem;">دبي، الإمارات العربية المتحدة</p>
+                <p style="color: var(--text-muted); font-size: 0.85rem;">info@darzone-realestate.ae</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 دارزون العقارية (Darzone Real Estate). <span data-i18n="footer-rights">جميع الحقوق محفوظة.</span></p>
+            <a href="admin.html" target="_blank" class="btn btn-outline" style="padding: 0.4rem 1rem; font-size: 0.85rem; border-color: var(--primary); color: var(--primary);">
+                <i class="fa-solid fa-lock"></i> <span data-i18n="footer-admin-btn">لوحة التحكم الإدارية</span>
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        // Multi-language Dictionary
+        const translations = {
+            ar: {
+                "brand-sub": "العقارية",
+                "nav-home": "الرئيسية",
+                "nav-properties": "العقارات",
+                "nav-register": "التسجيل",
+                "btn-register": "تسجيل حساب",
+                "hero-badge": "عقارات فاخرة في دولة الإمارات",
+                "hero-title": "محرك البحث العقاري <span>الشامل في الإمارات</span>",
+                "hero-desc": "ابحث في جميع إمارات الدولة (أبوظبي، دبي، الشارقة، عجمان، أم القيوين، رأس الخيمة، الفجيرة) وبكافة المناطق.",
+                "stat-prop": "العقارات المتاحة",
+                "stat-users": "المستخدمين المسجلين",
+                "stat-searches": "عمليات البحث",
+                "stat-visits": "مرات استخدام الموقع",
+                "search-type": "نوع العملية",
+                "opt-all": "الكل",
+                "opt-sale": "شراء",
+                "opt-rent": "تأجير",
+                "search-emirate": "الإمارة",
+                "emirate-all": "كل الإمارات",
+                "search-loc": "المنطقة",
+                "loc-all": "كل المناطق",
+                "search-cat": "نوع العقار",
+                "cat-all": "كل العقارات",
+                "cat-apt": "شقة فاخرة",
+                "cat-villa": "فيلا مستقلة",
+                "cat-pent": "بنتاغوس",
+                "btn-search": "بحث",
+                "prop-header": "أحدث العقارات المميزة في الإمارات",
+                "prop-desc": "استعرض تشكيلة حصرية من الفلل الفاخرة والشقق في كافة إمارات الدولة",
+                "tag-sale": "شراء",
+                "tag-rent": "تأجير",
+                "btn-book": "احجز معاينة",
+                "modal-reg-title": "تسجيل حساب جديد",
+                "modal-fname": "الاسم الأول",
+                "modal-lname": "الاسم الأخير",
+                "modal-email": "البريد الإلكتروني",
+                "modal-phone": "رقم الهاتف",
+                "modal-btn-submit": "تسجيل الحساب",
+                "btn-login": "تسجيل دخول",
+                "modal-login-title": "تسجيل الدخول",
+                "modal-login-id": "البريد الإلكتروني أو الهاتف أو الاسم",
+                "modal-btn-login": "تسجيل الدخول",
+                "logout-btn": "تسجيل خروج",
+                "footer-desc": "منصتك العقارية الموثوقة للاستثمار في عقارات الإمارات الفاخرة.",
+                "footer-links": "روابط سريعة",
+                "footer-contact": "تواصل معنا",
+                "footer-rights": "جميع الحقوق محفوظة.",
+                "footer-admin-btn": "لوحة التحكم الإدارية",
+                "nav-about": "نبذة عنا",
+                "about-header": "نبذة عن دارزون العقارية",
+                "about-subtitle": "الريادة، الثقة، والتميز في سوق العقارات الفاخرة بدولة الإمارات العربية المتحدة",
+                "about-text-1": "تأسست منصة دارزون (Darzone) لتكون وجهتك الأولى والأكثر موثوقية للاستثمار العقاري والتسويق الفاخر في جميع إمارات الدولة السبع (دبي، أبوظبي، الشارقة، عجمان، أم القيوين، رأس الخيمة، والفجيرة). نلتزم بتقديم أعلى معايير الشفافية، الاحترافية، والنزاهة لضمان تجربة استثمارية استثنائية تلبي تطلعات عملائنا المحليين والدوليين.",
+                "about-text-2": "نحن نؤمن بأن العقار ليس مجرد استثمار مالي، بل هو أساس لبناء المستقبل واستقرار العائلات. ومن خلال فريقنا المختص وشبكتنا الواسعة من الخبراء، نعمل جاهدين على توفير أحدث العقارات الفاخرة والفرص الاستثمارية الواعدة بكل أمان وسهولة.",
+                "footer-about": "نبذة عنا",
+                "footer-login": "تسجيل الدخول",
+                "footer-register": "تسجيل مستخدم",
+                "search-street": "الشارع",
+                "street-all": "كل الشوارع"
+            },
+            en: {
+                "brand-sub": "Real Estate",
+                "nav-home": "Home",
+                "nav-properties": "Properties",
+                "nav-register": "Register",
+                "btn-register": "Sign Up",
+                "hero-badge": "Luxury Properties in UAE",
+                "hero-title": "Comprehensive UAE Real Estate <span>Search Engine</span>",
+                "hero-desc": "Search across all UAE Emirates (Abu Dhabi, Dubai, Sharjah, Ajman, RAK, Fujairah, UAQ) and all regions.",
+                "stat-prop": "Properties",
+                "stat-users": "Users",
+                "stat-searches": "Searches",
+                "stat-visits": "Visits",
+                "search-type": "Operation",
+                "opt-all": "All",
+                "opt-sale": "Purchase",
+                "opt-rent": "Rent",
+                "search-emirate": "Emirate",
+                "emirate-all": "All Emirates",
+                "search-loc": "Location",
+                "loc-all": "All Locations",
+                "search-street": "Street",
+                "street-all": "All Streets",
+                "search-cat": "Property Type",
+                "cat-all": "All Types",
+                "cat-apt": "Luxury Apartment",
+                "cat-villa": "Independent Villa",
+                "cat-pent": "Penthouse",
+                "btn-search": "Search",
+                "prop-header": "Latest Featured Properties in UAE",
+                "prop-desc": "Browse an exclusive collection of luxury villas and apartments across all UAE Emirates",
+                "tag-sale": "Purchase",
+                "tag-rent": "Rent",
+                "btn-book": "Book Viewing",
+                "modal-reg-title": "Create New Account",
+                "modal-fname": "First Name",
+                "modal-lname": "Last Name",
+                "modal-email": "Email Address",
+                "modal-phone": "Phone Number",
+                "modal-btn-submit": "Register Account",
+                "btn-login": "Sign In",
+                "modal-login-title": "Sign In",
+                "modal-login-id": "Email, Phone or Name",
+                "modal-btn-login": "Login",
+                "logout-btn": "Logout",
+                "footer-desc": "Your trusted real estate platform for investing in luxury UAE properties.",
+                "footer-links": "Quick Links",
+                "footer-contact": "Contact Us",
+                "footer-rights": "All Rights Reserved.",
+                "footer-admin-btn": "Admin Dashboard",
+                "nav-about": "About Us",
+                "about-header": "About Darzone Real Estate",
+                "about-subtitle": "Leadership, Trust, and Excellence in the UAE Luxury Real Estate Market",
+                "about-text-1": "Darzone platform was established to be your primary and most reliable destination for real estate investment and luxury marketing across all seven UAE Emirates (Dubai, Abu Dhabi, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah, and Fujairah). We are committed to delivering the highest standards of transparency, professionalism, and integrity to ensure an exceptional investment experience that meets the aspirations of our local and international clients.",
+                "about-text-2": "We believe that real estate is not merely a financial investment, but a foundation for building the future and ensuring family stability. Through our specialized team and extensive network of experts, we strive to provide the latest luxury properties and promising investment opportunities with absolute security and ease.",
+                "footer-about": "About Us",
+                "footer-login": "Sign In",
+                "footer-register": "User Registration"
+            },
+            ur: {
+                "brand-sub": "ریئل اسٹیٹ",
+                "nav-home": "ہوم",
+                "nav-properties": "پراپرٹیز",
+                "nav-register": "رجستر",
+                "btn-register": "سائن اپ",
+                "hero-badge": "متحدہ عرب امارات میں لگژری پراپرٹیز",
+                "hero-title": "متحدہ عرب امارات میں جامع رئیل اسٹیٹ <span>سرچ انجن</span>",
+                "hero-desc": "متحدہ عرب امارات کی تمام امارات (ابوظہبی، دبئی، شارجہ، عجمان، راس الخیمه، فجیرہ، ام القیوین) اور تمام علاقوں میں تلاش کریں۔",
+                "stat-prop": "پراپرٹیز",
+                "stat-users": "صارفین",
+                "stat-searches": "تلاش",
+                "stat-visits": "وزٹس",
+                "search-type": "آپریشن",
+                "opt-all": "تمام",
+                "opt-sale": "خریداری",
+                "opt-rent": "کرایہ",
+                "search-emirate": "امارات",
+                "emirate-all": "تمام امارات",
+                "search-loc": "مقام",
+                "loc-all": "تمام مقامات",
+                "search-cat": "پراپرٹی کی قسم",
+                "cat-all": "تمام اقسام",
+                "cat-apt": "لگژری اپارٹمنٹ",
+                "cat-villa": "آزاد ولا",
+                "cat-pent": "پینٹ ہاؤس",
+                "btn-search": "تلاش کریں",
+                "prop-header": "متحدہ عرب امارات میں تازہ ترین نمایاں پراپرٹیز",
+                "prop-desc": "متحدہ عرب امارات کی تمام امارات میں لگژری ولاز اور اپارٹمنٹس کا خصوصی مجموعہ ملاحظہ کریں",
+                "tag-sale": "خریداری",
+                "tag-rent": "کرایہ",
+                "btn-book": "وزن بک کریں",
+                "modal-reg-title": "نیا اکاؤنٹ بنائیں",
+                "modal-fname": "پہلا نام",
+                "modal-lname": "آخری نام",
+                "modal-email": "ای میل ایڈریس",
+                "modal-phone": "فون نمبر",
+                "modal-btn-submit": "اکاؤنٹ رجسٹر کریں",
+                "btn-login": "لاگ ان",
+                "modal-login-title": "لاگ ان کریں",
+                "modal-login-id": "ای میل، فون یا نام",
+                "modal-btn-login": "لاگ ان",
+                "logout-btn": "لاگ آؤٹ",
+                "footer-desc": "متحدہ عرب امارات کی لگژری پراپرٹیز میں سرمایہ کاری کے لیے آپ کا قابل اعتماد پلیٹ فارم۔",
+                "footer-links": "فوری لنکس",
+                "footer-contact": "ہم سے رابطہ کریں",
+                "footer-rights": "جملہ حقوق محفوظ ہیں۔",
+                "footer-admin-btn": "ایڈمن ڈیش بورڈ",
+                "nav-about": "ہمارے بارے میں",
+                "about-header": "دارزون رئیل اسٹیٹ کے بارے میں",
+                "about-subtitle": "متحدہ عرب امارات کی لگژری رئیل اسٹیٹ مارکیٹ میں قیادت، اعتماد اور فضیلت",
+                "about-text-1": "دارزون پلیٹ فارم متحدہ عرب امارات کی تمام سات امارات (دبی، ابوظہبی، شارجہ، عجمان، ام القیوین، راس الخیمه، اور فجیرہ) میں رئیل اسٹیٹ کی سرمایہ کاری اور لگژری مارکیٹنگ کے لیے آپ کی اولین اور قابل اعتماد منزل بننے کے لیے قائم کیا گیا ہے۔ ہم شفافیت، پیشہ ورانہ مہارت اور دیانت داری کے اعلیٰ ترین معیار فراہم کرنے کے لیے پرعزم ہیں۔",
+                "about-text-2": "ہم یقین رکھتے ہیں کہ رئیل اسٹیٹ صرف ایک مالیاتی سرمایہ کاری نہیں ہے، بلکہ مستقبل کی تعمیر اور خاندانوں کے استحکام کی بنیاد ہے۔ ہماری ماہر ٹیم کے ذریعے، ہم انتہائی سیکیورٹی اور آسانی کے ساتھ جدید ترین لگژری پراپرٹیز فراہم کرنے کی کوشش کرتے ہیں۔",
+                "footer-about": "ہمارے بارے میں",
+                "footer-login": "لاگ ان",
+                "footer-register": "صارف کی رجسٹریشن",
+                "search-street": "گلی",
+                "street-all": "تمام گلیاں",
+                "footer-desc": "متحدہ عرب امارات کی لگژری پراپرٹیز میں سرمایہ کاری کے لیے آپ کا قابل اعتماد پلیٹ فارم۔",
+                "footer-links": "فوری لنکس",
+                "footer-contact": "ہم سے رابطہ کریں",
+                "footer-rights": "جملہ حقوق محفوظ ہیں۔",
+                "footer-admin-btn": "ایڈمن ڈیش بورڈ"
+            }
+        };
+
+        function changeLanguage(lang) {
+            localStorage.setItem('darzoneLang', lang);
+            document.documentElement.setAttribute('lang', lang);
+            if(lang === 'ar' || lang === 'ur') {
+                document.documentElement.setAttribute('dir', 'rtl');
+            } else {
+                document.documentElement.setAttribute('dir', 'ltr');
+            }
+
+            const dict = translations[lang] || translations['ar'];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if(dict[key]) {
+                    el.innerText = dict[key];
+                }
+            });
+
+            document.querySelectorAll('[data-i18n-html]').forEach(el => {
+                const key = el.getAttribute('data-i18n-html');
+                if(dict[key]) {
+                    el.innerHTML = dict[key];
+                }
+            });
+
+            loadSiteData();
+        }
+
+        // Theme Toggle
+        function toggleTheme() {
+            const body = document.body;
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('darzoneTheme', newTheme);
+
+            const themeBtnIcon = document.querySelector('#themeBtn i');
+            if(newTheme === 'light') {
+                themeBtnIcon.className = 'fa-solid fa-moon';
+            } else {
+                themeBtnIcon.className = 'fa-solid fa-sun';
+            }
+        }
+
+        // Load saved preferences automatically on startup
+        const savedTheme = localStorage.getItem('darzoneTheme') || 'dark';
+        document.body.setAttribute('data-theme', savedTheme);
+        if(savedTheme === 'light') {
+            document.querySelector('#themeBtn i').className = 'fa-solid fa-moon';
+        }
+
+        const savedLang = localStorage.getItem('darzoneLang') || 'ar';
+        const langSelectEl = document.getElementById('langSelect');
+        if(langSelectEl) {
+            langSelectEl.value = savedLang;
+        }
+        changeLanguage(savedLang);
+
+        // Initialize Stats & Properties
+        if (!localStorage.getItem('siteVisits')) {
+            localStorage.setItem('siteVisits', '1');
+        } else {
+            let visits = parseInt(localStorage.getItem('siteVisits')) + 1;
+            localStorage.setItem('siteVisits', visits.toString());
+        }
+
+        if (!localStorage.getItem('searchCount')) {
+            localStorage.setItem('searchCount', '0');
+        }
+
+        // Default Properties if empty
+        if (!localStorage.getItem('darzoneProperties')) {
+            const defaultProps = [
+                {
+                    id: 1,
+                    title: "شقة راقية بإطلالة مباشرة على البرج",
+                    emirate: "dubai",
+                    location: "downtown",
+                    type: "sale",
+                    category: "apartment",
+                    price: "4,500,000 د.إ",
+                    beds: "3 غرف",
+                    baths: "4 حمامات",
+                    area: "2,200 قدم²",
+                    image: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                    id: 2,
+                    title: "فيلا شاطئية مع شاطئ خاص ومسبح",
+                    emirate: "dubai",
+                    location: "palm",
+                    type: "rent",
+                    category: "villa",
+                    price: "350,000 د.إ / سنوياً",
+                    beds: "5 غرف",
+                    baths: "6 حمامات",
+                    area: "6,500 قدم²",
+                    image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                    id: 3,
+                    title: "بنتاغوس فاخر مع إطلالة بانورامية على المارينا",
+                    emirate: "dubai",
+                    location: "marina",
+                    type: "sale",
+                    category: "penthouse",
+                    price: "8,900,000 د.إ",
+                    beds: "4 غرف",
+                    baths: "5 حمامات",
+                    area: "4,100 قدم²",
+                    image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80"
+                }
+            ];
+            localStorage.setItem('darzoneProperties', JSON.stringify(defaultProps));
+        }
+
+        let currentPage = 1;
+        const itemsPerPage = 9;
+
+        function loadSiteData(page = 1) {
+            currentPage = page;
+            let registeredUsers = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+            let searchCount = localStorage.getItem('searchCount') || '0';
+            let siteVisits = localStorage.getItem('siteVisits') || '1';
+            let props = JSON.parse(localStorage.getItem('darzoneProperties') || '[]');
+            const currentLang = localStorage.getItem('darzoneLang') || 'ar';
+
+            document.getElementById('statProperties').innerText = props.length;
+            document.getElementById('statUsers').innerText = registeredUsers.length;
+            document.getElementById('statSearches').innerText = searchCount;
+            document.getElementById('statVisits').innerText = siteVisits;
+
+            // Render Header Actions based on currentUser
+            const headerActions = document.getElementById('headerActions');
+            let currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+            if (currentUser) {
+                headerActions.innerHTML = `
+                    <div class="controls-bar">
+                        <button class="control-btn" onclick="toggleTheme()" id="themeBtn" title="تغيير الوضع"><i class="fa-solid fa-sun"></i></button>
+                        <select class="control-select" id="langSelect" onchange="changeLanguage(this.value)">
+                            <option value="ar" ${currentLang==='ar'?'selected':''}>العربية</option>
+                            <option value="en" ${currentLang==='en'?'selected':''}>English</option>
+                            <option value="ur" ${currentLang==='ur'?'selected':''}>اردو</option>
+                        </select>
+                    </div>
+                    <span style="color: var(--primary); font-weight: 700; font-size: 0.9rem;"><i class="fa-solid fa-user-check"></i> ${currentUser.firstName}</span>
+                    <button class="btn btn-outline" onclick="handleLogout()" style="padding: 0.4rem 0.9rem; font-size: 0.85rem;" data-i18n="logout-btn">${currentLang==='en'?'Logout':(currentLang==='ur'?'لاگ آؤٹ':'تسجيل خروج')}</button>
+                `;
+            } else {
+                headerActions.innerHTML = `
+                    <div class="controls-bar">
+                        <button class="control-btn" onclick="toggleTheme()" id="themeBtn" title="تغيير الوضع"><i class="fa-solid fa-sun"></i></button>
+                        <select class="control-select" id="langSelect" onchange="changeLanguage(this.value)">
+                            <option value="ar" ${currentLang==='ar'?'selected':''}>العربية</option>
+                            <option value="en" ${currentLang==='en'?'selected':''}>English</option>
+                            <option value="ur" ${currentLang==='ur'?'selected':''}>اردو</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-outline" onclick="openModal('loginModal')" data-i18n="btn-login"><i class="fa-solid fa-right-to-bracket"></i> ${currentLang==='en'?'Sign In':(currentLang==='ur'?'لاگ ان':'تسجيل دخول')}</button>
+                    <button class="btn btn-primary" onclick="openModal('registerModal')" data-i18n="btn-register"><i class="fa-solid fa-user-plus"></i> ${currentLang==='en'?'Sign Up':(currentLang==='ur'?'سائن اپ':'تسجيل حساب')}</button>
+                `;
+            }
+
+            // Apply search filter if active
+            const type = document.getElementById('searchType') ? document.getElementById('searchType').value : 'all';
+            const emirate = document.getElementById('searchEmirate') ? document.getElementById('searchEmirate').value : 'all';
+            const location = document.getElementById('searchLocation') ? document.getElementById('searchLocation').value : 'all';
+            const category = document.getElementById('searchCategory') ? document.getElementById('searchCategory').value : 'all';
+
+            let filteredProps = props.filter(p => {
+                if (type !== 'all' && p.type !== type) return false;
+                if (emirate !== 'all' && (p.emirate || 'dubai') !== emirate) return false;
+                if (location !== 'all' && p.location !== location) return false;
+                if (category !== 'all' && p.category !== category) return false;
+                return true;
+            });
+
+            const totalPages = Math.ceil(filteredProps.length / itemsPerPage) || 1;
+            if (currentPage > totalPages) currentPage = totalPages;
+
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const pageProps = filteredProps.slice(startIndex, endIndex);
+
+            // Render Properties Grid
+            const grid = document.getElementById('propertiesGrid');
+            grid.innerHTML = '';
+
+            if (pageProps.length === 0) {
+                grid.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: var(--text-muted);">${currentLang === 'en' ? 'No properties found matching your criteria.' : (currentLang === 'ur' ? 'آپ کے معیار کے مطابق کوئی پراپرٹی نہیں ملی۔' : 'لا توجد عقارات مطابقة لبحثك.')}</div>`;
+            } else {
+                pageProps.forEach(p => {
+                    let saleText = currentLang === 'en' ? 'For Sale' : (currentLang === 'ur' ? 'برائے فروخت' : 'للبيع');
+                    let rentText = currentLang === 'en' ? 'For Rent' : (currentLang === 'ur' ? 'کرایے کے لیے' : 'للإيجار');
+                    let bookText = currentLang === 'en' ? 'Book Viewing' : (currentLang === 'ur' ? 'وزن بک کریں' : 'احجز معاينة');
+                    let tagVal = p.type === 'sale' ? saleText : rentText;
+
+                    grid.innerHTML += `
+                        <div class="property-card" data-emirate="${p.emirate || 'dubai'}" data-type="${p.type}" data-location="${p.location}" data-category="${p.category}">
+                            <div class="property-tag">${tagVal}</div>
+                            <div class="property-img">
+                                <img src="${p.image}" alt="${p.title}">
+                            </div>
+                            <div class="property-content">
+                                <div class="property-location"><i class="fa-solid fa-location-dot"></i> ${p.location} (${p.emirate || 'دبي'})</div>
+                                <h3 class="property-title">${p.title}</h3>
+                                <div class="property-features">
+                                    <span><i class="fa-solid fa-bed"></i> ${p.beds}</span>
+                                    <span><i class="fa-solid fa-bath"></i> ${p.baths}</span>
+                                    <span><i class="fa-solid fa-ruler-combined"></i> ${p.area}</span>
+                                </div>
+                                <div class="property-footer">
+                                    <span class="property-price">${p.price}</span>
+                                    <button class="btn btn-primary" style="padding: 0.4rem 0.9rem; font-size: 0.85rem;" onclick="alert('${currentLang === 'en' ? 'Your viewing request has been sent successfully!' : (currentLang === 'ur' ? 'آپ کی درخواست کامیابی سے بھیج دی گئی ہے!' : 'تم إرسال طلبك بنجاح، سيقوم أحد وكلائنا بالتواصل معك قريباً.')}')">${bookText}</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            // Render Pagination Controls
+            const paginationContainer = document.getElementById('paginationContainer');
+            paginationContainer.innerHTML = '';
+            if (totalPages > 1) {
+                for (let i = 1; i <= totalPages; i++) {
+                    paginationContainer.innerHTML += `
+                        <button class="btn ${i === currentPage ? 'btn-primary' : 'btn-outline'}" style="padding: 0.4rem 0.9rem; font-size: 0.9rem;" onclick="loadSiteData(${i})">${i}</button>
+                    `;
+                }
+            }
+        }
+
+        loadSiteData();
+
+        function openModal(id) {
+            document.getElementById(id).style.display = 'flex';
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        function showSection(sectionId) {
+            if(sectionId === 'main-site') {
+                document.getElementById('main-site').style.display = 'block';
+            }
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('regEmail').value;
+            const phone = document.getElementById('regPhone').value;
+
+            let registeredUsers = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+            const newUser = { firstName, lastName, email, phone, date: new Date().toLocaleString() };
+            registeredUsers.push(newUser);
+            localStorage.setItem('registeredUsers', JSON.stringify(registeredUsers));
+
+            loadSiteData(currentPage);
+            const currentLang = localStorage.getItem('darzoneLang') || 'ar';
+            alert(currentLang === 'en' ? 'Account registered successfully!' : (currentLang === 'ur' ? 'اکاؤنٹ کامیابی سے رجسٹر ہو گیا!' : 'تم تسجيل حسابك بنجاح في دارزون العقارية.'));
+            document.getElementById('registerForm').reset();
+            closeModal('registerModal');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const identifier = document.getElementById('loginIdentifier').value.trim();
+            let registeredUsers = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+            let found = registeredUsers.find(u => u.email === identifier || u.phone === identifier || u.firstName === identifier);
+
+            const currentLang = localStorage.getItem('darzoneLang') || 'ar';
+            if (found) {
+                localStorage.setItem('currentUser', JSON.stringify(found));
+                alert(currentLang === 'en' ? 'Logged in successfully! Welcome ' + found.firstName : (currentLang === 'ur' ? 'کامیابی سے لاگ ان ہو گئے! خوش آمدید ' + found.firstName : 'تم تسجيل الدخول بنجاح! أهلاً بك يا ' + found.firstName));
+                closeModal('loginModal');
+                document.getElementById('loginForm').reset();
+                loadSiteData(currentPage);
+            } else {
+                alert(currentLang === 'en' ? 'User not found. Please register first.' : (currentLang === 'ur' ? 'صارف نہیں ملا۔ براہ کرم پہلے رجسٹر کریں۔' : 'المستخدم غير مسجل. يرجى تسجيل حساب جديد أولاً.'));
+            }
+        }
+
+        // Comprehensive UAE Geographic Data for Cascading Dropdowns (All 7 Emirates, Regions, and Streets)
+        const uaeGeoData = {
+            "dubai": {
+                nameAr: "إمارة دبي", nameEn: "Dubai", nameUr: "دبئی",
+                regions: {
+                    "downtown": {
+                        nameAr: "وسط مدينة دبي (المنطقة 345)", nameEn: "Downtown Dubai", nameUr: "ڈاؤن ٹاؤن دبئی",
+                        streets: [
+                            { id: "szr", nameAr: "شارع الشيخ زايد (E11)" },
+                            { id: "mbfr", nameAr: "بوليفارد الشيخ محمد بن راشد" },
+                            { id: "financial-st", nameAr: "شارع المركز المالي (D71)" }
+                        ]
+                    },
+                    "marina": {
+                        nameAr: "دبي مارينا (المنطقة 392)", nameEn: "Dubai Marina", nameUr: "دبئی مرینا",
+                        streets: [
+                            { id: "marsa-st", nameAr: "شارع المرسى (D94)" },
+                            { id: "king-salman-st", nameAr: "شارع الملك سلمان بن عبدالعزيز" },
+                            { id: "marina-drv", nameAr: "شارع مارينا درايف" }
+                        ]
+                    },
+                    "palm": {
+                        nameAr: "نخلة جميرا (المنطقة 381)", nameEn: "Palm Jumeirah", nameUr: "پام جمیرا",
+                        streets: [
+                            { id: "trunk-st", nameAr: "شارع الجذع الرئيسي" },
+                            { id: "crescent-st", nameAr: "شارع الهلال الخارجي" }
+                        ]
+                    },
+                    "business-bay": {
+                        nameAr: "الخليج التجاري (المنطقة 335)", nameEn: "Business Bay", nameUr: "بزنس بے",
+                        streets: [
+                            { id: "marasi-drv", nameAr: "شارع مراسي درايف" },
+                            { id: "business-bay-st", nameAr: "شارع الخليج التجاري الرئيسي" }
+                        ]
+                    },
+                    "dubai-hills": {
+                        nameAr: "دبي هيلز استيت (المنطقة 628)", nameEn: "Dubai Hills", nameUr: "دبئی ہلز",
+                        streets: [
+                            { id: "alkhail-rd", nameAr: "شارع الخيل (E44)" },
+                            { id: "umm-suqeim-st", nameAr: "شارع أم سقيم (D63)" }
+                        ]
+                    },
+                    "bur-dubai": {
+                        nameAr: "بر دبي - الكرامة (المنطقة 313)", nameEn: "Bur Dubai", nameUr: "بر دبئی",
+                        streets: [
+                            { id: "khalid-bin-waleed", nameAr: "شارع خالد بن الوليد (D78)" },
+                            { id: "kuwait-st", nameAr: "شارع الكويت (D77)" }
+                        ]
+                    },
+                    "deira": {
+                        nameAr: "ديرة - الرقة (المنطقة 112)", nameEn: "Deira", nameUr: "دیرہ",
+                        streets: [
+                            { id: "rigga-st", nameAr: "شارع الرقة (D85)" },
+                            { id: "baniyas-st", nameAr: "شارع بني ياس (D85)" }
+                        ]
+                    },
+                    "jbr": {
+                        nameAr: "جي بي آر - مساكن بيتش رزيدنس (المنطقة 393)", nameEn: "JBR", nameUr: "جمیرہ بیچ",
+                        streets: [
+                            { id: "the-walk", nameAr: "شارع الممشى (The Walk)" }
+                        ]
+                    }
+                }
+            },
+            "abudhabi": {
+                nameAr: "إمارة أبوظبي", nameEn: "Abu Dhabi", nameUr: "ابوظہبی",
+                regions: {
+                    "yas-island": {
+                        nameAr: "جزيرة ياس (منطقة ياس 1)", nameEn: "Yas Island", nameUr: "یاس جزیرہ",
+                        streets: [
+                            { id: "yas-drv", nameAr: "شارع ياس درايف الرئيسي" },
+                            { id: "yas-lg", nameAr: "شارع ياس ليجر درايف" }
+                        ]
+                    },
+                    "saadiyat": {
+                        nameAr: "جزيرة السعديات (منطقة الثقافة 2)", nameEn: "Saadiyat Island", nameUr: "سعدیات جزیرہ",
+                        streets: [
+                            { id: "khalifa-st-e12", nameAr: "شارع الشيخ خليفة بن زايد (E12)" },
+                            { id: "saadiyat-st", nameAr: "شارع السعديات الرئيسي" }
+                        ]
+                    },
+                    "reem-island": {
+                        nameAr: "جزيرة الريم (شمس أبوظبي 3)", nameEn: "Al Reem Island", nameUr: "الریم جزیرہ",
+                        streets: [
+                            { id: "zayed-1", nameAr: "شارع زايد الأول" },
+                            { id: "reem-st", nameAr: "شارع حديقة الريم" }
+                        ]
+                    },
+                    "corniche": {
+                        nameAr: "كورنيش أبوظبي (المركز الإداري E1)", nameEn: "Corniche Abu Dhabi", nameUr: "کورنش ابوظہبی",
+                        streets: [
+                            { id: "corniche-rd", nameAr: "شارع الكورنيش" },
+                            { id: "gulf-rd", nameAr: "شارع الخليج العربي" }
+                        ]
+                    },
+                    "khalifa-city": {
+                        nameAr: "مدينة خليفة (منطقة K-1)", nameEn: "Khalifa City", nameUr: "خلیفہ سٹی",
+                        streets: [
+                            { id: "shakhbout-st", nameAr: "شارع شخبوط بن سلطان" },
+                            { id: "st-16", nameAr: "شارع 16 الداخلي" }
+                        ]
+                    }
+                }
+            },
+            "sharjah": {
+                nameAr: "إمارة الشارقة", nameEn: "Sharjah", nameUr: "شارجہ",
+                regions: {
+                    "majaz": {
+                        nameAr: "المجاز (1 و 2 و 3)", nameEn: "Al Majaz", nameUr: "المجاز",
+                        streets: [
+                            { id: "jamal-nasser", nameAr: "شارع جمال عبدالناصر" },
+                            { id: "lagoon-corniche", nameAr: "شارع كورنيش البحيرة" }
+                        ]
+                    },
+                    "qasba": {
+                        nameAr: "القصباء والخان", nameEn: "Al Qasba", nameUr: "القصبہ",
+                        streets: [
+                            { id: "khan-st", nameAr: "شارع الخان الرئيسي" },
+                            { id: "taawun-st", nameAr: "شارع التعاون" }
+                        ]
+                    },
+                    "muweilah": {
+                        nameAr: "مويلح التجارية (منطقة التعليم)", nameEn: "Muweilah", nameUr: "موویلح",
+                        streets: [
+                            { id: "uni-st", nameAr: "شارع الجامعة" },
+                            { id: "maleha-rd", nameAr: "شارع مليحة (E102)" }
+                        ]
+                    },
+                    "nouf": {
+                        nameAr: "النوف (الضواحي السكنية)", nameEn: "Al Nouf", nameUr: "النوف",
+                        streets: [
+                            { id: "szr-shj", nameAr: "شارع الشيخ زايد (الشارقة)" },
+                            { id: "king-fahd-st", nameAr: "شارع الملك فهد" }
+                        ]
+                    }
+                }
+            },
+            "ajman": {
+                nameAr: "إمارة عجمان", nameEn: "Ajman", nameUr: "عجمان",
+                regions: {
+                    "hamidiya": {
+                        nameAr: "منطقة الحميدية 1", nameEn: "Al Hamidiya 1", nameUr: "الحمیدیہ 1",
+                        streets: [
+                            { id: "imam-shafii", nameAr: "شارع الإمام الشافعي" },
+                            { id: "maktoum-rd", nameAr: "شارع الشيخ مكتوم بن راشد" }
+                        ]
+                    },
+                    "nakheel": {
+                        nameAr: "النخيل (الوسط التجاري)", nameEn: "Al Nakheel", nameUr: "النخیل",
+                        streets: [
+                            { id: "ajman-rashid", nameAr: "شارع الشيخ عجمان بن راشد" },
+                            { id: "bustan-st", nameAr: "شارع البستان" }
+                        ]
+                    },
+                    "rashidiya": {
+                        nameAr: "الراشدية (تجارية وسكنية)", nameEn: "Al Rashidiya", nameUr: "الراشدیہ",
+                        streets: [
+                            { id: "ittihad-ajm", nameAr: "شارع الاتحاد (E11)" },
+                            { id: "badr-st", nameAr: "شارع بدر" }
+                        ]
+                    },
+                    "jurf": {
+                        nameAr: "الجرف (قرب جامعة عجمان)", nameEn: "Al Jurf", nameUr: "الجرف",
+                        streets: [
+                            { id: "jurf-st", nameAr: "شارع الجرف الرئيسي" },
+                            { id: "university-ajm", nameAr: "شارع جامعة عجمان" }
+                        ]
+                    }
+                }
+            },
+            "rak": {
+                nameAr: "إمارة رأس الخيمة", nameEn: "Ras Al Khaimah", nameUr: "راس الخیمہ",
+                regions: {
+                    "al-hamra": {
+                        nameAr: "الجزيرة الحمراء (قرية الحمرا)", nameEn: "Al Hamra", nameUr: "الحمرا ولیج",
+                        streets: [
+                            { id: "muhammad-salim", nameAr: "شارع الشيخ محمد بن سالم" },
+                            { id: "ittihad-rak", nameAr: "شارع الاتحاد (E11)" }
+                        ]
+                    },
+                    "mina-arab": {
+                        nameAr: "ميناء العرب السياحي", nameEn: "Mina Al Arab", nameUr: "مینا العرب",
+                        streets: [
+                            { id: "mina-corniche", nameAr: "شارع كورنيش ميناء العرب" }
+                        ]
+                    },
+                    "dhait": {
+                        nameAr: "الظيت (الشمالي والجنوبي)", nameEn: "Al Dhait", nameUr: "الظیت",
+                        streets: [
+                            { id: "khuzam-st", nameAr: "شارع خزام" },
+                            { id: "qawasim-st", nameAr: "شارع القواسم الكورنيش" }
+                        ]
+                    }
+                }
+            },
+            "fujairah": {
+                nameAr: "إمارة الفجيرة", nameEn: "Fujairah", nameUr: "فجیرہ",
+                regions: {
+                    "fuj-city": {
+                        nameAr: "مركز مدينة الفجيرة", nameEn: "Fujairah City Center", nameUr: "فجیرہ سٹی سینٹر",
+                        streets: [
+                            { id: "hamad-abdullah", nameAr: "شارع حمد بن عبدالله" },
+                            { id: "salam-st", nameAr: "شارع السلام" }
+                        ]
+                    },
+                    "dibba": {
+                        nameAr: "دبا الفجيرة الساحلية", nameEn: "Dibba", nameUr: "دبا الفجیرہ",
+                        streets: [
+                            { id: "port-st", nameAr: "شارع الميناء البحري" },
+                            { id: "dibba-rd", nameAr: "شارع دبا الرئيسي" }
+                        ]
+                    },
+                    "masafi": {
+                        nameAr: "مسافي (المنطقة الجبلية)", nameEn: "Masafi", nameUr: "مصافی",
+                        streets: [
+                            { id: "masafi-dubai-e89", nameAr: "شارع مسافي دبي (E89)" }
+                        ]
+                    }
+                }
+            },
+            "uaq": {
+                nameAr: "أم القيوين", nameEn: "Umm Al Quwain", nameUr: "ام القیوین",
+                regions: {
+                    "salamah": {
+                        nameAr: "السلمة (المركز الحضري)", nameEn: "Al Salamah", nameUr: "السلمہ",
+                        streets: [
+                            { id: "ittihad-uaq", nameAr: "شارع الاتحاد (E11)" },
+                            { id: "zayed-uaq", nameAr: "شارع الشيخ زايد بن سلطان" }
+                        ]
+                    },
+                    "ramla": {
+                        nameAr: "الرملة السكنية", nameEn: "Al Ramla", nameUr: "الرملہ",
+                        streets: [
+                            { id: "abdulaziz-st", nameAr: "شارع الملك عبد العزيز" }
+                        ]
+                    }
+                }
+            }
+        };
+
+        function onEmirateChange() {
+            const emirateVal = document.getElementById('searchEmirate').value;
+            const regionSelect = document.getElementById('searchLocation');
+            const streetSelect = document.getElementById('searchStreet');
+            const currentLang = localStorage.getItem('darzoneLang') || 'ar';
+
+            regionSelect.innerHTML = `<option value="all">${currentLang === 'en' ? 'All Locations' : (currentLang === 'ur' ? 'تمام مقامات' : 'كل المناطق')}</option>`;
+            streetSelect.innerHTML = `<option value="all">${currentLang === 'en' ? 'All Streets' : (currentLang === 'ur' ? 'تمام گلیاں' : 'كل الشوارع')}</option>`;
+
+            if (emirateVal === 'all') {
+                for (const emKey in uaeGeoData) {
+                    const em = uaeGeoData[emKey];
+                    for (const regKey in em.regions) {
+                        const reg = em.regions[regKey];
+                        const opt = document.createElement('option');
+                        opt.value = regKey;
+                        opt.innerText = `${em.nameAr} - ${reg.nameAr}`;
+                        regionSelect.appendChild(opt);
+                    }
+                }
+            } else if (uaeGeoData[emirateVal]) {
+                const em = uaeGeoData[emirateVal];
+                for (const regKey in em.regions) {
+                    const reg = em.regions[regKey];
+                    const opt = document.createElement('option');
+                    opt.value = regKey;
+                    opt.innerText = reg.nameAr;
+                    regionSelect.appendChild(opt);
+                }
+            }
+            onRegionChange();
+        }
+
+        function onRegionChange() {
+            const regionVal = document.getElementById('searchLocation').value;
+            const emirateVal = document.getElementById('searchEmirate').value;
+            const streetSelect = document.getElementById('searchStreet');
+            const currentLang = localStorage.getItem('darzoneLang') || 'ar';
+
+            streetSelect.innerHTML = `<option value="all">${currentLang === 'en' ? 'All Streets' : (currentLang === 'ur' ? 'تمام گلیاں' : 'كل الشوارع')}</option>`;
+
+            if (regionVal === 'all') {
+                // If all regions selected, show all streets for selected emirate(s)
+                for (const emKey in uaeGeoData) {
+                    const em = uaeGeoData[emKey];
+                    if (emirateVal !== 'all' && emirateVal !== emKey) continue;
+                    for (const regKey in em.regions) {
+                        const reg = em.regions[regKey];
+                        reg.streets.forEach(st => {
+                            // Avoid duplicates
+                            if (!Array.from(streetSelect.options).some(o => o.value === st.id)) {
+                                const opt = document.createElement('option');
+                                opt.value = st.id;
+                                opt.innerText = st.nameAr;
+                                streetSelect.appendChild(opt);
+                            }
+                        });
+                    }
+                }
+            } else {
+                for (const emKey in uaeGeoData) {
+                    const em = uaeGeoData[emKey];
+                    if (emirateVal !== 'all' && emirateVal !== emKey) continue;
+                    if (em.regions[regionVal]) {
+                        const reg = em.regions[regionVal];
+                        reg.streets.forEach(st => {
+                            const opt = document.createElement('option');
+                            opt.value = st.id;
+                            opt.innerText = st.nameAr;
+                            streetSelect.appendChild(opt);
+                        });
+                        break;
+                    }
+                }
+            }
+            filterProperties();
+        }
+
+        // Initialize regions on startup
+        onEmirateChange();
+
+        function handleLogout() {
+            localStorage.removeItem('currentUser');
+            loadSiteData(currentPage);
+        }
+
+        function filterProperties() {
+            let searches = parseInt(localStorage.getItem('searchCount') || '0') + 1;
+            localStorage.setItem('searchCount', searches.toString());
+            loadSiteData(1);
+        }
+    </script>
+</body>
+</html>
