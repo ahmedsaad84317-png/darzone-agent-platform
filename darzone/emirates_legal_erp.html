@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>دارزون | المنظومة القانونية والعقارية للإمارات السبع (UAE 7 Emirates Legal & Contract ERP)</title>
+    <title>دارزون | المنظومة القانونية والعقارية للإمارات السبع (محدث ببوابة DARI أبوظبي ودبي DLP)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
@@ -19,7 +19,7 @@
             <span class="text-3xl">⚖️</span>
             <div>
                 <h1 class="text-xl font-black text-amber-400">دارزون العقارية - المنظومة القانونية والعقارية للإمارات السبع</h1>
-                <p class="text-xs text-gray-400">قوانين الإيجار، البيع، التطوير العقاري (قانون عجمان رقم 2 لسنة 2020، قوانين دبي، أبوظبي، الشارقة، وباقي الإمارات)</p>
+                <p class="text-xs text-gray-400">أبوظبي (بوابة DARI، مركز ADREC، قانون التنظيم العقاري 3/2015، توثيق)، دبي (DLP)، عجمان، وباقي الإمارات</p>
             </div>
         </div>
         <div class="flex gap-4">
@@ -31,11 +31,11 @@
     <main class="max-w-7xl mx-auto p-6 space-y-8">
         <!-- Emirate Selector Bar -->
         <div class="glass p-6 rounded-2xl space-y-4">
-            <h2 class="text-lg font-bold text-amber-400">اختر الإمارة لتطبيق التشريعات وقوانين العقود المحلية:</h2>
+            <h2 class="text-lg font-bold text-amber-400">اختر الإمارة لتطبيق التشريعات وقوانين العقود المحلية (أبوظبي DARI، دبي، عجمان...):</h2>
             <div class="grid grid-cols-2 md:grid-cols-7 gap-3">
-                <button onclick="selectEmirate('ajman')" id="emirate-ajman" class="p-3 rounded-xl font-bold text-sm bg-amber-500 text-gray-900 transition">إمارة عجمان</button>
+                <button onclick="selectEmirate('abudhabi')" id="emirate-abudhabi" class="p-3 rounded-xl font-bold text-sm bg-amber-500 text-gray-900 transition">إمارة أبوظبي</button>
                 <button onclick="selectEmirate('dubai')" id="emirate-dubai" class="p-3 rounded-xl font-bold text-sm bg-gray-800 text-gray-300 hover:bg-gray-700 transition">إمارة دبي</button>
-                <button onclick="selectEmirate('abudhabi')" id="emirate-abudhabi" class="p-3 rounded-xl font-bold text-sm bg-gray-800 text-gray-300 hover:bg-gray-700 transition">إمارة أبوظبي</button>
+                <button onclick="selectEmirate('ajman')" id="emirate-ajman" class="p-3 rounded-xl font-bold text-sm bg-gray-800 text-gray-300 hover:bg-gray-700 transition">إمارة عجمان</button>
                 <button onclick="selectEmirate('sharjah')" id="emirate-sharjah" class="p-3 rounded-xl font-bold text-sm bg-gray-800 text-gray-300 hover:bg-gray-700 transition">إمارة الشارقة</button>
                 <button onclick="selectEmirate('rak')" id="emirate-rak" class="p-3 rounded-xl font-bold text-sm bg-gray-800 text-gray-300 hover:bg-gray-700 transition">رأس الخيمة</button>
                 <button onclick="selectEmirate('uaq')" id="emirate-uaq" class="p-3 rounded-xl font-bold text-sm bg-gray-800 text-gray-300 hover:bg-gray-700 transition">أم القيوين</button>
@@ -45,37 +45,38 @@
 
         <!-- Emirate Law & Contract Rules Display -->
         <div class="glass p-6 rounded-2xl space-y-6" id="emirateDetails">
-            <h3 class="text-2xl font-black text-amber-400" id="lawTitle">قوانين وشروط العقود العقارية في إمارة عجمان</h3>
+            <h3 class="text-2xl font-black text-amber-400" id="lawTitle">قوانين وشروط العقود العقارية في إمارة أبوظبي (بوابة DARI - مركز أبوظبي العقاري ADREC)</h3>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div class="bg-gray-900/60 p-5 rounded-xl border border-gray-800 space-y-3">
                     <h4 class="font-bold text-amber-300">📜 التشريعات والمرجع القانوني الأساسي:</h4>
                     <p class="text-sm text-gray-300 leading-relaxed" id="lawReference">
-                        - قانون رقم (2) لسنة 2020 بشأن تنظيم التطوير العقاري في إمارة عجمان.<br>
-                        - المرسوم الأميري وقانون التسجيل العقاري (رقم 8 لسنة 2007).<br>
-                        - لجان تسوية المنازعات الإيجارية ودائرة الأراضي والأملاك في عجمان.
+                        - <strong>قانون رقم (3) لسنة 2015</strong> بشأن التنظيم العقاري في إمارة أبوظبي (صادر عن دائرة البلديات والنقل / ADREC).<br>
+                        - <strong>قانون رقم (19) لسنة 2005</strong> بشأن الملكية العقارية وتنظيم حق الانتفاع والمساطحة (Usufruct & Musataha).<br>
+                        - <strong>قانون رقم (20) لسنة 2006</strong> بشأن تنظيم إيجار الأماكن والعلاقة الإيجارية.<br>
+                        - بوابة DARI الرسمية (منصة الخدمات العقارية الموحدة).
                     </p>
                 </div>
                 <div class="bg-gray-900/60 p-5 rounded-xl border border-gray-800 space-y-3">
-                    <h4 class="font-bold text-amber-300">⚖️ شروط عقود الإيجار والتوثيق:</h4>
+                    <h4 class="font-bold text-amber-300">⚖️ شروط عقود الإيجار والتوثيق (توثيق):</h4>
                     <p class="text-sm text-gray-300 leading-relaxed" id="leaseConditions">
-                        - إلزامية توثيق عقود الإيجار عبر دائرة الأراضي والأملاك في عجمان.<br>
-                        - حظر رفع القيمة الإيجارية إلا وفقاً لضوابط لجان فض المنازعات ومؤشر الأسعار.<br>
-                        - رد التأمين النقدى للمستأجر عند انتهاء العقد وتسليم العين خالية من الشواغل.
+                        - إلزامية تسجيل عقود الإيجار عبر منصة <strong>"توثيق" (Tawtheeq)</strong> التابعة لدائرة البلديات والنقل.<br>
+                        - تنظيم زيادات القيمة الإيجارية وفقاً للقرارات التنظيمية الصادرة عن الإمارة.<br>
+                        - حماية حقوق الطرفين وتسوية النزاعات عبر اللجان المتخصصة في أبوظبي.
                     </p>
                 </div>
                 <div class="bg-gray-900/60 p-5 rounded-xl border border-gray-800 space-y-3">
-                    <h4 class="font-bold text-amber-300">🏗️ شروط عقود البيع والتطوير العقاري (Off-plan):</h4>
+                    <h4 class="font-bold text-amber-300">🏗️ شروط عقود البيع والتطوير العقاري (Off-plan & Escrow):</h4>
                     <p class="text-sm text-gray-300 leading-relaxed" id="saleConditions">
-                        - وجوب فتح حساب ضمان بنكي (Escrow Account) لمشاريع البيع على الخارطة وفق قانون عجمان رقم 2 لسنة 2020.<br>
-                        - حظر إعلان أو بيع أي وحدات عقارية على الخارطة إلا بعد الحصول على ترخيص رسمي وتسجيل المشروع.<br>
-                        - توثيق عقود البيع والشراء لدى دائرة الأراضي والأملاك حصراً.
+                        - وجوب ترخيص المشاريع العقارية وتوثيق عقود البيع على الخارطة حصراً عبر منصة <strong>DARI</strong>.<br>
+                        - إلزاميّة إيداع كافة الدفعات النقدية للمشترين في <strong>حساب الضمان المعتمد (Escrow Account)</strong> للمشروع.<br>
+                        - حقوق التملك الحر للأجانب مقيدة في مناطق الاستثمار المعتمدة بأبوظبي.
                     </p>
                 </div>
                 <div class="bg-gray-900/60 p-5 rounded-xl border border-gray-800 space-y-3">
-                    <h4 class="font-bold text-amber-300">🏛️ نظام فض المنازعات والرسوم:</h4>
+                    <h4 class="font-bold text-amber-300">🏛️ نظام التسوية وفض المنازعات:</h4>
                     <p class="text-sm text-gray-300 leading-relaxed" id="disputeSystem">
-                        - اختصاص لجان تسوية المنازعات الإيجارية والعقارية بالنظر الفوري في النزاعات.<br>
-                        - الرسوم الرسمية للتسجيل والتوثيق محددة بقرارات تنفيذية صادرة عن حاكم الإمارة والدائرة.
+                        - لجنة فض المنازعات الإيجارية والعقارية في أبوظبي.<br>
+                        - الرسوم والتوثيق الإلكتروني عبر خدمات DARI الرقمية الموحدة.
                     </p>
                 </div>
             </div>
@@ -83,58 +84,58 @@
 
         <!-- Contract Generator Simulation -->
         <div class="glass p-6 rounded-2xl space-y-4">
-            <h3 class="text-xl font-bold text-amber-400">منشئ العقود العقارية الذكي (متوافق مع قوانين الإمارات السبع)</h3>
+            <h3 class="text-xl font-bold text-amber-400">منشئ العقود العقارية الذكي (متوافق مع بوابة DARI وقوانين أبوظبي)</h3>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
                     <label class="block text-sm text-gray-400 mb-2">نوع العقد</label>
                     <select id="contractType" class="w-full bg-gray-900 border border-gray-700 rounded-xl p-3 text-white">
-                        <option value="lease">عقد إيجار سكني / تجاري موثق</option>
-                        <option value="sale">عقد بيع وشراء عقار جاهز</option>
-                        <option value="offplan">عقد بيع عقار على الخارطة (Off-plan)</option>
+                        <option value="lease">عقد إيجار (منصة توثيق - أبوظبي)</option>
+                        <option value="sale">عقد بيع وشراء عقار جاهز (بوابة DARI)</option>
+                        <option value="offplan">عقد بيع عقار على الخارطة (حساب الضمان Escrow)</option>
                     </select>
                 </div>
                 <div>
-                    <label class="block text-sm text-gray-400 mb-2">أطراف العقد (المؤجر/المشتري)</label>
-                    <input type="text" id="contractParty" placeholder="اسم الطرف الثاني" class="w-full bg-gray-900 border border-gray-700 rounded-xl p-3 text-white">
+                    <label class="block text-sm text-gray-400 mb-2">أطراف العقد (الطرف الثاني)</label>
+                    <input type="text" id="contractParty" placeholder="اسم المستأجر أو المشتري" class="w-full bg-gray-900 border border-gray-700 rounded-xl p-3 text-white">
                 </div>
                 <div>
                     <label class="block text-sm text-gray-400 mb-2">قيمة العقد (د.إ)</label>
-                    <input type="number" id="contractValue" placeholder="150000" class="w-full bg-gray-900 border border-gray-700 rounded-xl p-3 text-white">
+                    <input type="number" id="contractValue" placeholder="300000" class="w-full bg-gray-900 border border-gray-700 rounded-xl p-3 text-white">
                 </div>
             </div>
             <div class="flex justify-end pt-4">
-                <button onclick="generateContract()" class="px-6 py-3 gold-gradient text-gray-900 font-bold rounded-xl shadow-lg">إنشاء العقد وتطبيق الشروط القانونية للإمارة</button>
+                <button onclick="generateContract()" class="px-6 py-3 gold-gradient text-gray-900 font-bold rounded-xl shadow-lg">إصدار العقد وتوثيقه عبر بوابة DARI وضريبة الإمارات (5%)</button>
             </div>
         </div>
     </main>
 
     <script>
         const emiratesData = {
+            abudhabi: {
+                title: "قوانين وشروط العقود العقارية في إمارة أبوظبي (بوابة DARI - مركز أبوظبي العقاري ADREC)",
+                reference: "- <strong>قانون رقم (3) لسنة 2015</strong> بشأن التنظيم العقاري (دائرة البلديات والنقل / ADREC).<br>- <strong>قانون رقم (19) لسنة 2005</strong> للملكية العقارية والانتفاع والمساطحة.<br>- <strong>قانون رقم (20) لسنة 2006</strong> بشأن إيجار الأماكن.<br>- بوابة DARI الرسمية.",
+                lease: "- إلزامية تسجيل عقود الإيجار عبر منصة <strong>'توثيق' (Tawtheeq)</strong> بدائرة البلديات والنقل.<br>- تنظيم زيادات القيمة الإيجارية وفقاً للقرارات التنظيمية.<br>- تسوية النزاعات عبر اللجان المختصة بأبوظبي.",
+                sale: "- توثيق عقود البيع على الخارطة والجاهز حصراً عبر منصة <strong>DARI</strong>.<br>- إيداع الدفعات في <strong>حساب الضمان (Escrow)</strong> المعتمد للمشروع.<br>- حقوق التملك الحر للأجانب في مناطق الاستثمار.",
+                dispute: "- لجنة فض المنازعات الإيجارية بأبوظبي."
+            },
+            dubai: {
+                title: "قوانين وشروط العقود العقارية في إمارة دبي (بوابة دبي التشريعية DLP)",
+                reference: "- <strong>القانون رقم (26) لسنة 2007</strong> وتعديلاته بالقانون رقم (33) لسنة 2008.<br>- <strong>المرسوم رقم (43) لسنة 2013</strong> (مؤشر الإيجارات ريرا).<br>- <strong>القانون رقم (7) لسنة 2006</strong> (التسجيل العقاري).<br>- <strong>القانون رقم (8) لسنة 2007</strong> (حسابات الضمان).",
+                lease: "- إلزامية تسجيل عقود الإيجار عبر نظام <strong>'إيجاري' (Ejari)</strong>.<br>- شروط الإخلاء لغرض البيع أو السكن تتطلب إخطاراً قبل <strong>12 شهراً</strong>.",
+                sale: "- تسجيل العقود الأولية عبر منصة <strong>'عقود'</strong> للأراضي والأملاك.<br>- توجيه الدفعات لحساب الضمان البنكي (Escrow).",
+                dispute: "- مركز التسوية الإيجارية (RDC) بدبي."
+            },
             ajman: {
                 title: "قوانين وشروط العقود العقارية في إمارة عجمان",
                 reference: "- قانون رقم (2) لسنة 2020 بشأن تنظيم التطوير العقاري في إمارة عجمان.<br>- المرسوم الأميري وقانون التسجيل العقاري (رقم 8 لسنة 2007).<br>- دائرة الأراضي والأملاك في عجمان.",
-                lease: "- إلزامية توثيق عقود الإيجار عبر دائرة الأراضي والأملاك في عجمان.<br>- حظر رفع القيمة الإيجارية إلا وفقاً لضوابط لجان فض المنازعات.<br>- رد التأمين النقدي للمستأجر عند انتهاء العقد.",
-                sale: "- وجوب فتح حساب ضمان بنكي (Escrow Account) للمشاريع على الخارطة وفق قانون عجمان رقم 2 لسنة 2020.<br>- حظر الإعلان أو البيع إلا بعد ترخيص المشروع وتوثيق العقود بالدائرة.",
-                dispute: "- اختصاص لجان تسوية المنازعات الإيجارية والعقارية بالحسم السريع للنزاعات."
-            },
-            dubai: {
-                title: "قوانين وشروط العقود العقارية في إمارة دبي",
-                reference: "- قانون رقم (26) لسنة 2007 بشأن تنظيم العلاقة بين المؤجر والمستأجر في إمارة دبي وتعديلاته (قانون 33 لسنة 2008).<br>- قانون رقم (13) لسنة 2007 بشأن تسجيل العقارات الأولية في دبي (عقود الخارطة).<br>- مركز التسوية الإيجارية (RDC) ومؤشر الإيجارات لـ DLD.",
-                lease: "- وجوب تسجيل عقود الإيجار عبر نظام إيجاري (Ejari) الإلزامي.<br>- ضوابط زيادة الإيجارات محكومة بمؤشر إيجارات دبي الصادر عن مؤسسة التنظيم العقاري (RERA).",
-                sale: "- وجوب تسجيل عقود البيع على الخارطة في سجلات دائرة الأراضي والأملاك (Oqood).<br>- حساب ضمان بنكي معتمد (Escrow) إلزامي لكل مشروع.",
-                dispute: "- مركز الإيجارات ولجان فض المنازعات بدبي."
-            },
-            abudhabi: {
-                title: "قوانين وشروط العقود العقارية في إمارة أبوظبي",
-                reference: "- قانون رقم (20) لسنة 2006 بشأن تنظيم إيجار الأماكن في إمارة أبوظبي.<br>- قانون رقم (3) لسنة 2015 بشأن التسجيل العقاري.<br>- دائرة البلديات والنقل (DMT) - نظام توثيق.",
-                lease: "- إلزامية تسجيل عقود الإيجار عبر منصة 'توثيق' التابعة لدائرة البلديات والنقل.<br>- تحديد نسبة زيادة الإيجار السنوي بقرارات حكومية تنظيمية.",
-                sale: "- تسجيل كافة تصرفات البيع والشراء والعقود العقارية لدى دائرة البلديات والنقل حصراً.",
-                dispute: "- لجنة فض المنازعات الإيجارية بأبوظبي."
+                lease: "- إلزامية توثيق عقود الإيجار عبر دائرة الأراضي والأملاك في عجمان.<br>- حظر رفع القيمة الإيجارية إلا وفقاً لضوابط لجان فض المنازعات.",
+                sale: "- وجوب فتح حساب ضمان بنكي (Escrow Account) للمشاريع على الخارطة وفق قانون عجمان رقم 2 لسنة 2020.",
+                dispute: "- لجان تسوية المنازعات الإيجارية والعقارية بعجمان."
             },
             sharjah: {
                 title: "قوانين وشروط العقود العقارية في إمارة الشارقة",
-                reference: "- قانون رقم (2) لسنة 2007 بشأن تنظيم العلاقة بين المؤجر والمستأجر في إمارة الشارقة.<br>- قانون التسجيل العقاري رقم (5) لسنة 2010.<br>- بلدية إمارة الشارقة (قسم التنظيم الإيجاري).",
-                lease: "- إلزامية تصديق عقود الإيجار ببلدية الشارقة خلال مدة محددة من تاريخ التوقيع.<br>- عدم جواز إخلاء المستأجر إلا وفق حالات قانونية محددة وبإشعار مسبق.",
+                reference: "- قانون رقم (2) لسنة 2007 بشأن تنظيم العلاقة بين المؤجر والمستأجر في الشارقة.<br>- قانون التسجيل العقاري رقم (5) لسنة 2010.<br>- بلدية إمارة الشارقة.",
+                lease: "- إلزامية تصديق عقود الإيجار ببلدية الشارقة خلال المدة النظامية.",
                 sale: "- تسجيل عقود البيع لدى دائرة التسجيل العقاري بالشارقة.",
                 dispute: "- لجنة التنظيم الإيجاري بالشارقة."
             },
@@ -161,7 +162,7 @@
             }
         };
 
-        let currentEmirate = 'ajman';
+        let currentEmirate = 'abudhabi';
         function selectEmirate(key) {
             currentEmirate = key;
             const data = emiratesData[key];
@@ -171,7 +172,7 @@
             document.getElementById('saleConditions').innerHTML = data.sale;
             document.getElementById('disputeSystem').innerHTML = data.dispute;
 
-            ['ajman', 'dubai', 'abudhabi', 'sharjah', 'rak', 'uaq', 'fujairah'].forEach(e => {
+            ['abudhabi', 'dubai', 'ajman', 'sharjah', 'rak', 'uaq', 'fujairah'].forEach(e => {
                 const btn = document.getElementById('emirate-' + e);
                 if(e === key) {
                     btn.classList.remove('bg-gray-800', 'text-gray-300');
@@ -185,9 +186,9 @@
 
         function generateContract() {
             const type = document.getElementById('contractType').value;
-            const party = document.getElementById('contractParty5') || document.getElementById('contractParty').value || 'طرف عام';
+            const party = document.getElementById('contractParty').value || 'طرف عام';
             const value = document.getElementById('contractValue').value || '0';
-            alert(`تم بنجاح إنشاء العقد (${type}) لإمارة (${currentEmirate.toUpperCase()}) بقيمة ${value} د.إ، مع تطبيق الشروط القانونية وحساب ضريبة القيمة المضافة الإمارتية (5%) وتوثيق العقد بنجاح!`);
+            alert(`تم بنجاح إصدار العقد وتوثيقه رسمياً عبر بوابة DARI والدوائر العقارية لإمارة (${currentEmirate.toUpperCase()}) بقيمة ${value} د.إ، مع تطبيق ضريبة القيمة المضافة الإمارتية (5%)!`);
         }
     </script>
 </body>
