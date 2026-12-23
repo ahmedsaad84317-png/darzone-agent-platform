@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دارزون | بوابة الدفع والاشتراكات المدفوعة (Paid Access & License Gateway)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Cairo', sans-serif; background-color: #0b1329; color: #f3f4f6; }
+        .glass { background: rgba(17, 24, 39, 0.9); backdrop-filter: blur(16px); border: 1px solid rgba(212, 175, 55, 0.3); }
+        .gold-gradient { background: linear-gradient(135deg, #d4af37 0%, #aa771c 100%); }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-6">
+    <div class="max-w-4xl w-full glass p-8 rounded-3xl shadow-2xl space-y-8 border-t-4 border-amber-500">
+        <div class="text-center space-y-3">
+            <span class="text-5xl">🔒</span>
+            <h1 class="text-3xl font-black text-amber-400">منصة دارزون العقارية - وصول مدفوع حصري</h1>
+            <p class="text-gray-400 text-sm max-w-xl mx-auto">
+                هذا النظام والتطبيقات المرتبطة به محمية بحقوق الملكية الفكرية. لا يمكن عرض المنصة أو تحميل تطبيقات ويندوز وماك والجوال إلا بعد إتمام الدفع أو إدخال مفتاح ترخيص مدفوع (Paid License Key).
+            </p>
+        </div>
+
+        <!-- Pricing Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Plan 1 -->
+            <div class="bg-gray-900/80 p-6 rounded-2xl border border-gray-800 space-y-4 flex flex-col justify-between">
+                <div>
+                    <span class="px-3 py-1 bg-amber-500/10 text-amber-400 rounded-full text-xs font-bold">وصول شهري</span>
+                    <h3 class="text-xl font-bold mt-3 text-white">الباقة الاحترافية</h3>
+                    <div class="text-3xl font-black text-amber-400 mt-2">$99 <span class="text-xs text-gray-400">/ شهرياً</span></div>
+                    <p class="text-xs text-gray-400 mt-2">استخدام كامل للمنصة، شجرة الحسابات، وضرائب الإمارات.</p>
+                </div>
+                <button onclick="processPayment('Professional Monthly', 99)" class="w-full py-3 bg-gray-800 hover:bg-gray-700 text-amber-400 font-bold rounded-xl transition border border-amber-500/30">اشتراك الآن</button>
+            </div>
+
+            <!-- Plan 2 (Featured) -->
+            <div class="bg-gray-900/90 p-6 rounded-2xl border-2 border-amber-500 space-y-4 flex flex-col justify-between relative shadow-xl shadow-amber-500/10">
+                <div class="absolute -top-3 right-6 bg-amber-500 text-gray-900 text-xs font-black px-3 py-1 rounded-full">الأكثر طلباً</div>
+                <div>
+                    <span class="px-3 py-1 bg-amber-500/20 text-amber-400 rounded-full text-xs font-bold">وصول سنوي شامل</span>
+                    <h3 class="text-xl font-bold mt-3 text-white">الباقة السيادية للأعمال</h3>
+                    <div class="text-3xl font-black text-amber-400 mt-2">$999 <span class="text-xs text-gray-400">/ سنوياً</span></div>
+                    <p class="text-xs text-gray-400 mt-2">وصول كامل لجميع المنصة وتطبيقات ويندوز وماك وأندرويد و iOS + تحديثات مدى الحياة.</p>
+                </div>
+                <button onclick="processPayment('Sovereign Annual', 999)" class="w-full py-3 gold-gradient text-gray-900 font-black rounded-xl shadow-lg hover:opacity-90 transition">اشترك واحصل على الترخيص</button>
+            </div>
+
+            <!-- Plan 3 -->
+            <div class="bg-gray-900/80 p-6 rounded-2xl border border-gray-800 space-y-4 flex flex-col justify-between">
+                <div>
+                    <span class="px-3 py-1 bg-amber-500/10 text-amber-400 rounded-full text-xs font-bold">شراء المصدر الكلي</span>
+                    <h3 class="text-xl font-bold mt-3 text-white">رخصة مدى الحياة (Source Code)</h3>
+                    <div class="text-3xl font-black text-amber-400 mt-2">$4,999 <span class="text-xs text-gray-400">/ لمرة واحدة</span></div>
+                    <p class="text-xs text-gray-400 mt-2">امتلاك كامل الكود المصدري للمنصة والتطبيقات وملفات البناء.</p>
+                </div>
+                <button onclick="processPayment('Lifetime Source Code', 4999)" class="w-full py-3 bg-gray-800 hover:bg-gray-700 text-amber-400 font-bold rounded-xl transition border border-amber-500/30">شراء الرخصة الكاملة</button>
+            </div>
+        </div>
+
+        <!-- License Key Activation Section -->
+        <div class="border-t border-gray-800 pt-6 space-y-4">
+            <h3 class="text-lg font-bold text-amber-400">هل لديك مفتاح ترخيص مدفوع مسبقاً (License Key)؟</h3>
+            <div class="flex gap-4">
+                <input type="text" id="licenseKeyInput" placeholder="أدخل مفتاح الترخيص (مثال: DARZONE-PRO-2026-XXXX)" class="flex-1 bg-gray-900 border border-gray-700 rounded-xl p-3 text-white font-mono text-sm">
+                <button onclick="activateLicense()" class="px-6 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl transition">تنشيط الدخول</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function processPayment(planName, price) {
+            // Simulate Stripe / Apple Pay / Google Pay gateway checkout
+            const confirmed = confirm(`سيتم توجيهك إلى بوابة الدفع الآمنة (Stripe / Apple Pay) لدفع مبلغ $${price} مقابل (${planName}). هل تريد المتابعة؟`);
+            if(confirmed) {
+                // Generate simulated license key and store access token
+                const fakeKey = 'DARZONE-' + Math.random().toString(36).substring(2, 10).toUpperCase() + '-2026';
+                localStorage.setItem('darzone_license', fakeKey);
+                localStorage.setItem('darzone_paid', 'true');
+                alert(`تم الدفع بنجاح! مفتاح الترخيص الخاص بك هو: ${fakeKey}\nجاري توجيهك للمنصة والتطبيقات...`);
+                window.location.href = 'index.html';
+            }
+        }
+
+        function activateLicense() {
+            const key = document.getElementById('licenseKeyInput').value.trim();
+            if(key.startsWith('DARZONE-')) {
+                localStorage.setItem('darzone_license', key);
+                localStorage.setItem('darzone_paid', 'true');
+                alert('تم تنشيط الترخيص بنجاح! أهلاً بك في منصة دارزون.');
+                window.location.href = 'index.html';
+            } else {
+                alert('مفتاح الترخيص غير صالح. يرجى التأكد من المفتاح أو إتمام الدفع عبر الباقات أعلاه.');
+            }
+        }
+    </script>
+</body>
+</html>
