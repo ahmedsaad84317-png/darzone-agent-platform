@@ -1,0 +1,28 @@
+{
+  "productName": "Darzone Real Estate",
+  "appId": "com.darzone.realestate.desktop",
+  "directories": {
+    "output": "dist-desktop",
+    "buildResources": "assets"
+  },
+  "files": [
+    "darzone/**/*",
+    "main.js",
+    "package.json"
+  ],
+  "win": {
+    "target": ["nsis", "portable"],
+    "icon": "assets/icon.ico"
+  },
+  "mac": {
+    "target": ["dmg", "zip"],
+    "icon": "assets/icon.icns"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "installerIcon": "assets/icon.ico",
+    "uninstallerIcon": "assets/icon.ico",
+    "shortcutName": "Darzone Real Estate"
+  }
+}
