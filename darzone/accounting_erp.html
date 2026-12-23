@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دارزون | النظام المحاسبي والضريبي الإماراتي المتقدم (ERP)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Cairo', sans-serif; background-color: #0b1329; color: #f3f4f6; }
+        .glass { background: rgba(17, 24, 39, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(212, 175, 55, 0.2); }
+        .gold-gradient { background: linear-gradient(135deg, #d4af37 0%, #aa771c 100%); }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Header -->
+    <header class="glass sticky top-0 z-50 border-b border-gray-800 px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+            <span class="text-3xl">🏢</span>
+            <div>
+                <h1 class="text-xl font-black text-amber-400">دارزون العقارية - النظام المالي والضريبي (ERP)</h1>
+                <p class="text-xs text-gray-400">شجرة الحسابات المتكاملة + ضريبة القيمة المضافة (5%) وضريبة الشركات (9% - الإمارات)</p>
+            </div>
+        </div>
+        <div class="flex gap-4">
+            <a href="index.html" class="px-4 py-2 bg-gray-800 hover:bg-gray-700 text-sm font-bold rounded-lg border border-gray-700 transition">العودة للرئيسية</a>
+            <a href="admin.html" class="px-4 py-2 gold-gradient text-gray-900 font-black rounded-lg shadow-lg hover:opacity-90 transition">لوحة الإدارة</a>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto p-6 space-y-8">
+        <!-- Quick Stats / Tax Summary -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div class="glass p-6 rounded-2xl border-l-4 border-amber-500">
+                <p class="text-sm text-gray-400">إجمالي إيرادات العقارات</p>
+                <h3 class="text-3xl font-black mt-2 text-white" id="totalRevenue">2,450,000 د.إ</h3>
+                <span class="text-xs text-emerald-400 mt-1 block">▲ تأجير وبيع ووساطة</span>
+            </div>
+            <div class="glass p-6 rounded-2xl border-l-4 border-blue-500">
+                <p class="text-sm text-gray-400">ضريبة القيمة المضافة (VAT 5%)</p>
+                <h3 class="text-3xl font-black mt-2 text-amber-400" id="totalVAT">122,500 د.إ</h3>
+                <span class="text-xs text-blue-400 mt-1 block">مستحقة للهيئة الاتحادية للضرائب (FTA)</span>
+            </div>
+            <div class="glass p-6 rounded-2xl border-l-4 border-emerald-500">
+                <p class="text-sm text-gray-400">صافي الأرباح السنوية</p>
+                <h3 class="text-3xl font-black mt-2 text-emerald-400" id="netProfit">850,000 د.إ</h3>
+                <span class="text-xs text-gray-400 mt-1 block">قبل احتساب ضريبة الشركات</span>
+            </div>
+            <div class="glass p-6 rounded-2xl border-l-4 border-purple-500">
+                <p class="text-sm text-gray-400">مخصص ضريبة الشركات (9%)</p>
+                <h3 class="text-3xl font-black mt-2 text-purple-400" id="corporateTax">42,750 د.إ</h3>
+                <span class="text-xs text-purple-300 mt-1 block">بعد حد الإعفاء 375,000 د.إ</span>
+            </div>
+        </div>
+
+        <!-- Main Navigation Tabs -->
+        <div class="flex gap-4 border-b border-gray-800 pb-4">
+            <button onclick="switchTab('coa')" id="btn-coa" class="px-5 py-2.5 rounded-xl font-bold bg-amber-500 text-gray-900 transition">شجرة الحسابات (COA)</button>
+            <button onclick="switchTab('transactions')" id="btn-transactions" class="px-5 py-2.5 rounded-xl font-bold bg-gray-800 text-gray-300 hover:bg-gray-700 transition">إدارة المعاملات (بيع، شراء، تأجير)</button>
+            <button onclick="switchTab('tax')" id="btn-tax" class="px-5 py-2.5 rounded-xl font-bold bg-gray-800 text-gray-300 hover:bg-gray-700 transition">حاسة وضرائب الإمارات (VAT & Corporate Tax)</button>
+        </div>
+
+        <!-- Tab 1: Chart of Accounts -->
+        <div id="tab-coa" class="space-y-6">
+            <div class="glass p-6 rounded-2xl">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xl font-bold text-amber-400">شجرة الحسابات المالية المتكاملة (Chart of Accounts)</h2>
+                    <button class="px-4 py-2 gold-gradient text-gray-900 font-bold rounded-lg text-sm">＋ إضافة حساب جديد</button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right border-collapse">
+                        <thead>
+                            <tr class="border-b border-gray-800 text-gray-400 text-sm">
+                                <th class="p-3">رقم الحساب</th>
+                                <th class="p-3">اسم الحساب (عربي)</th>
+                                <th class="p-3">اسم الحساب (إنجليزي)</th>
+                                <th class="p-3">التصنيف الرئيسي</th>
+                                <th class="p-3">الرصيد الجاري (د.إ)</th>
+                                <th class="p-3">الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-800 text-sm">
+                            <tr><td class="p-3 font-mono text-amber-400">111000</td><td class="p-3 font-bold">النقدية في البنوك (حسابات الضمان)</td><td class="p-3 text-gray-400">Escrow Accounts</td><td class="p-3">الأصول المتداولة</td><td class="p-3 font-bold">1,500,000</td><td class="p-3"><span class="px-2.5 py-1 bg-emerald-900/50 text-emerald-400 rounded-full text-xs">نشط</span></td></tr>
+                            <tr><td class="p-3 font-mono text-amber-400">113000</td><td class="p-3 font-bold">العملاء والذمم المدينة (الإيجارات)</td><td class="p-3 text-gray-400">Accounts Receivable</td><td class="p-3">الأصول المتداولة</td><td class="p-3 font-bold">320,000</td><td class="p-3"><span class="px-2.5 py-1 bg-emerald-900/50 text-emerald-400 rounded-full text-xs">نشط</span></td></tr>
+                            <tr><td class="p-3 font-mono text-amber-400">212000</td><td class="p-3 font-bold">التأمينات النقدية للمستأجرين</td><td class="p-3 text-gray-400">Tenant Security Deposits</td><td class="p-3">الالتزامات المتداولة</td><td class="p-3 font-bold">180,000</td><td class="p-3"><span class="px-2.5 py-1 bg-emerald-900/50 text-emerald-400 rounded-full text-xs">نشط</span></td></tr>
+                            <tr><td class="p-3 font-mono text-amber-400">214000</td><td class="p-3 font-bold">ضريبة القيمة المضافة المستحقة (FTA)</td><td class="p-3 text-gray-400">Output VAT Payable (5%)</td><td class="p-3">الالتزامات المتداولة</td><td class="p-3 font-bold">122,500</td><td class="p-3"><span class="px-2.5 py-1 bg-emerald-900/50 text-emerald-400 rounded-full text-xs">نشط</span></td></tr>
+                            <tr><td class="p-3 font-mono text-amber-400">215000</td><td class="p-3 font-bold">مخصص ضريبة الشركات (9%)</td><td class="p-3 text-gray-400">Corporate Tax Payable</td><td class="p-3">الالتزامات المتداولة</td><td class="p-3 font-bold">42,750</td><td class="p-3"><span class="px-2.5 py-1 bg-emerald-900/50 text-emerald-400 rounded-full text-xs">نشط</span></td></tr>
+                            <tr><td class="p-3 font-mono text-amber-400">410000</td><td class="p-3 font-bold">إيرادات تأجير العقارات السكنية</td><td class="p-3 text-gray-400">Residential Rent (Exempt)</td><td class="p-3">الإيرادات</td><td class="p-3 font-bold">1,200,000</td><td class="p-3"><span class="px-2.5 py-1 bg-emerald-900/50 text-emerald-400 rounded-full text-xs">نشط</span></td></tr>
+                            <tr><td class="p-3 font-mono text-amber-400">420000</td><td class="p-3 font-bold">إيرادات تأجير العقارات التجارية</td><td class="p-3 text-gray-400">Commercial Rent (VAT 5%)</td><td class="p-3">الإيرادات</td><td class="p-3 font-bold">850,000</td><td class="p-3"><span class="px-2.5 py-1 bg-emerald-900/50 text-emerald-400 rounded-full text-xs">نشط</span></td></tr>
+                            <tr><td class="p-3 font-mono text-amber-400">430000</td><td class="p-3 font-bold">إيرادات عمولات البيع والشراء</td><td class="p-3 text-gray-400">Brokerage Commissions</td><td class="p-3">الإيرادات</td><td class="p-3 font-bold">400,000</td><td class="p-3"><span class="px-2.5 py-1 bg-emerald-900/50 text-emerald-400 rounded-full text-xs">نشط</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 2: Transactions (Lease, Buy, Sell) -->
+        <div id="tab-transactions" class="space-y-6 hidden">
+            <div class="glass p-6 rounded-2xl">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xl font-bold text-amber-400">تسجيل معاملة جديدة (بيع، شراء، تأجير)</h2>
+                </div>
+                <form id="txForm" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-2">نوع المعاملة</label>
+                        <select id="txType" class="w-full bg-gray-900 border border-gray-700 rounded-xl p-3 text-white">
+                            <option value="lease_commercial">تأجير تجاري (خاضع لضريبة VAT 5%)</option>
+                            <option value="lease_residential">تأجير سكنى (معفى من VAT)</option>
+                            <option value="sell">بيع عقار (عمولة خاضعة لـ VAT 5%)</option>
+                            <option value="buy">شراء عقار استثماري</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-2">اسم العميل / المستأجر / المالك</label>
+                        <input type="text" id="txClient" placeholder="مثال: شركة إعمار العقارية" class="w-full bg-gray-900 border border-gray-700 rounded-xl p-3 text-white">
+                    </div>
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-2">المبلغ الأساسي (د.إ)</label>
+                        <input type="number" id="txAmount" placeholder="100000" class="w-full bg-gray-900 border border-gray-700 rounded-xl p-3 text-white">
+                    </div>
+                    <div class="md:col-span-3 flex justify-end">
+                        <button type="button" onclick="addTransaction()" class="px-6 py-3 gold-gradient text-gray-900 font-bold rounded-xl shadow-lg">حفظ المعاملة وترحيل القيود المحاسبية</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Transactions Table -->
+            <div class="glass p-6 rounded-2xl">
+                <h3 class="text-lg font-bold text-amber-400 mb-4">سجل المعاملات والقيود المحاسبية</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right border-collapse">
+                        <thead>
+                            <tr class="border-b border-gray-800 text-gray-400 text-sm">
+                                <th class="p-3">رقم المعاملة</th>
+                                <th class="p-3">النوع</th>
+                                <th class="p-3">الطرف الآخر</th>
+                                <th class="p-3">المبلغ (د.إ)</th>
+                                <th class="p-3">ضريبة القيمة المضافة (5%)</th>
+                                <th class="p-3">الإجمالي مع الضريبة</th>
+                                <th class="p-3">الحالة المحاسبية</th>
+                            </tr>
+                        </thead>
+                        <tbody id="txTableBody" class="divide-y divide-gray-800 text-sm">
+                            <tr>
+                                <td class="p-3 font-mono text-amber-400">#TX-1001</td>
+                                <td class="p-3">تأجير تجاري</td>
+                                <td class="p-3">مجموعة دبي للترفيه</td>
+                                <td class="p-3">200,000</td>
+                                <td class="p-3 text-amber-400">10,000 د.إ</td>
+                                <td class="p-3 font-bold">210,000 د.إ</td>
+                                <td class="p-3"><span class="px-2.5 py-1 bg-emerald-900/50 text-emerald-400 rounded-full text-xs">مرحل للشجرة</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 3: Tax Calculator & FTA Reports -->
+        <div id="tab-tax" class="space-y-6 hidden">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- VAT Calculator -->
+                <div class="glass p-6 rounded-2xl space-y-4">
+                    <h3 class="text-xl font-bold text-amber-400">حاسبة وتفاصيل ضريبة القيمة المضافة (VAT Return)</h3>
+                    <p class="text-xs text-gray-400">متوافق مع متطلبات الهيئة الاتحادية للضرائب (FTA - نموذج VAT201)</p>
+                    <div class="space-y-3">
+                        <div class="flex justify-between p-3 bg-gray-900/50 rounded-xl">
+                            <span>إجمالي المبيعات والإيجارات التجارية الخاضعة للنسبة الأساسية (5%):</span>
+                            <span class="font-bold text-amber-400" id="taxableSales">1,250,000 د.إ</span>
+                        </div>
+                        <div class="flex justify-between p-3 bg-gray-900/50 rounded-xl">
+                            <span>إجمالي ضريبة المخرجات المحصولة (Output VAT):</span>
+                            <span class="font-bold text-emerald-400" id="outputVAT">62,500 د.إ</span>
+                        </div>
+                        <div class="flex justify-between p-3 bg-gray-900/50 rounded-xl">
+                            <span>إجمالي ضريبة المدخلات المدفوعة (Input VAT):</span>
+                            <span class="font-bold text-blue-400" id="inputVAT">20,000 د.إ</span>
+                        </div>
+                        <div class="flex justify-between p-4 bg-amber-500/10 border border-amber-500/30 rounded-xl">
+                            <span class="font-bold text-amber-300">صافي الضريبة المستحقة للهيئة (Net VAT Due):</span>
+                            <span class="text-xl font-black text-amber-400" id="netVATDue">42,500 د.إ</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Corporate Tax Calculator -->
+                <div class="glass p-6 rounded-2xl space-y-4">
+                    <h3 class="text-xl font-bold text-amber-400">حاسبة ضريبة الشركات الإماراتية (Corporate Tax)</h3>
+                    <p class="text-xs text-gray-400">وفقاً لقانون وزارة المالية الإماراتية (9% على الأرباح فوق 375,000 د.إ)</p>
+                    <div class="space-y-3">
+                        <div class="flex justify-between p-3 bg-gray-900/50 rounded-xl">
+                            <span>صافي الربح المحاسبي السنوي:</span>
+                            <span class="font-bold text-white" id="annualProfit">850,000 د.إ</span>
+                        </div>
+                        <div class="flex justify-between p-3 bg-gray-900/50 rounded-xl">
+                            <span>حد الإعفاء الأساسي الضريبي:</span>
+                            <span class="font-bold text-emerald-400">375,000 د.إ (معفى 0%)</span>
+                        </div>
+                        <div class="flex justify-between p-3 bg-gray-900/50 rounded-xl">
+                            <span>وعاء الضريبة الخاضع للنسبة 9%:</span>
+                            <span class="font-bold text-amber-400" id="taxableIncome">475,000 د.إ</span>
+                        </div>
+                        <div class="flex justify-between p-4 bg-purple-500/10 border border-purple-500/30 rounded-xl">
+                            <span class="font-bold text-purple-300">مخصص ضريبة الشركات الواجب سداده (9%):</span>
+                            <span class="text-xl font-black text-purple-400" id="finalCorporateTax">42,750 د.إ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function switchTab(tabId) {
+            ['coa', 'transactions', 'tax'].forEach(id => {
+                document.getElementById('tab-' + id).classList.add('hidden');
+                document.getElementById('btn-' + id).classList.remove('bg-amber-500', 'text-gray-900');
+                document.getElementById('btn-' + id).classList.add('bg-gray-800', 'text-gray-300');
+            });
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+            document.getElementById('btn-' + tabId).classList.remove('bg-gray-800', 'text-gray-300');
+            document.getElementById('btn-' + tabId).classList.add('bg-amber-500', 'text-gray-900');
+        }
+
+        let txCount = 1001;
+        function addTransaction() {
+            const type = document.getElementById('txType').value;
+            const client = document.getElementById('txClient').value || 'عميل عام';
+            const amount = parseFloat(document.getElementById('txAmount').value) || 0;
+
+            let vat = 0;
+            let typeName = '';
+            if(type === 'lease_commercial' || type === 'sell') {
+                vat = amount * 0.05;
+                typeName = type === 'lease_commercial' ? 'تأجير تجاري' : 'بيع عقار';
+            } else if(type === 'lease_residential') {
+                vat = 0;
+                typeName = 'تأجير سكنى (معفى)';
+            } else {
+                vat = 0;
+                typeName = 'شراء عقار';
+            }
+
+            const total = amount + vat;
+            txCount++;
+
+            const tbody = document.getElementById('txTableBody');
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td class="p-3 font-mono text-amber-400">#TX-${txCount}</td>
+                <td class="p-3">${typeName}</td>
+                <td class="p-3">${client}</td>
+                <td class="p-3">${amount.toLocaleString()}</td>
+                <td class="p-3 text-amber-400">${vat.toLocaleString()} د.إ</td>
+                <td class="p-3 font-bold">${total.toLocaleString()} د.إ</td>
+                <td class="p-3"><span class="px-2.5 py-1 bg-emerald-900/50 text-emerald-400 rounded-full text-xs">مرحل للشجرة</span></td>
+            `;
+            tbody.prepend(row);
+            alert('تم تسجيل المعاملة وترحيل القيود المحاسبية وحساب ضريبة الإمارات بنجاح!');
+            document.getElementById('txForm').reset();
+        }
+    </script>
+</body>
+</html>
